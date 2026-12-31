@@ -32,13 +32,13 @@ The original `mk.exe` runs unmodified inside a small x86 interpreter. No Windows
 
 For the **complete edition**, follow the [download and installation steps](../README.md#download). Extract the ZIP and open the DMG or Windows setup program inside. After installation you can skip to [Mouse](#mouse).
 
-For the **standalone player**, choose one of these four smaller files on the [Releases](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0) page.
+For the **standalone player**, choose one of these four smaller files on the [Releases](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.3.0) page.
 
 | Computer | File |
 | --- | --- |
 | Mac with Apple chip (M1 or newer), macOS 11 or newer | `DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg` |
 | Mac with Intel processor, macOS 10.13 or newer | `DarkFront-HD-1.3.0-macOS-Intel.dmg` |
-| Windows 7, 8.1, 10 or 11, 64-bit | `DarkFront-HD-1.3.0-Windows-Setup.exe` |
+| Windows 7 SP1, 8.1, 10 or 11 (x64) | `DarkFront-HD-1.3.0-Windows-Setup.exe` |
 | Windows, without installing | `DarkFront-HD-1.3.0-Windows-Portable.zip` |
 
 Every download also contains the manual, `Manual.html`: installation, first start, all keys, settings and help, in English and Chinese.

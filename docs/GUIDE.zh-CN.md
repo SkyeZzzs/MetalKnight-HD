@@ -32,13 +32,13 @@
 
 **完整版**请按[首页下载与安装步骤](../README.md#下载完整版)操作。先解压 ZIP，打开里面的 DMG 或 Windows 安装程序。安装完成后可直接阅读[鼠标操作](#鼠标)。
 
-**独立运行器**请在 [Releases](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0) 中选择以下四个较小的文件之一。
+**独立运行器**请在 [Releases](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.3.0) 中选择以下四个较小的文件之一。
 
 | 电脑 | 文件 |
 | --- | --- |
 | Apple 芯片的 Mac（M1 及以后），macOS 11 或更新 | `DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg` |
 | Intel 处理器的 Mac，macOS 10.13 或更新 | `DarkFront-HD-1.3.0-macOS-Intel.dmg` |
-| Windows 7、8.1、10、11，64 位 | `DarkFront-HD-1.3.0-Windows-Setup.exe` |
+| Windows 7 SP1、8.1、10、11（x64） | `DarkFront-HD-1.3.0-Windows-Setup.exe` |
 | Windows，免安装 | `DarkFront-HD-1.3.0-Windows-Portable.zip` |
 
 每个下载文件里都附有使用说明 `Manual.html`：安装、第一次启动、全部按键、设置和常见问题，中英文都有。
