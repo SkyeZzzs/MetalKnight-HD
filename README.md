@@ -1,50 +1,133 @@
 # DarkFront HD · 铁甲风暴：黑色战线
 
-在 **macOS 和 Windows** 上重玩目标软件 1998 年的即时战略游戏《铁甲风暴：黑色战线》。用原版设计室搭配底盘、机身和武器，再把视角拉近，看自己组装的机甲走上战场。
+## English
 
-[下载 v1.3.0](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0) · [中文手册](docs/GUIDE.zh-CN.md) · [English guide](docs/GUIDE.md) · [编译指南](docs/BUILDING.md) · [更新记录](CHANGELOG.md)
+[跳到简体中文](#简体中文)　 |　 [Download](#download) · [Install](#install) · [Screenshots](#screenshots) · [Player guide](docs/GUIDE.md)
 
-![八种机甲组合，展示轮式、履带式与多足底盘的三维模型](docs/machines.png)
+Play **Metal Knight: Dark Front**, the 1998 real-time strategy game by Object Software, on macOS and Windows. Design a mech from 49 interchangeable parts, then zoom in to see it walk, roll or fly across the battlefield. The game is in Chinese and supports single-player mode.
 
-> **仅供个人学习与怀旧，请勿用于盈利或二次传播。** 本项目为非官方高清运行器，需自备中文版《黑色战线》。原版游戏及素材归相应权利人所有。
+![Eight builds combining wheels, tracks and articulated legs with different weapons](docs/machines.png)
 
-*An unofficial HD player for Metal Knight: Dark Front (1998). Bring your own Chinese copy. Please keep it for personal use and avoid commercial use or redistribution.*
+> **For personal use.** Please avoid commercial use, resale and redistribution. This is an unofficial fan project. The original game and media belong to their respective owners.
 
-## 下载与启动
+### Download
 
-| 平台 | v1.3.0 下载 | 系统要求 |
+**Choose one complete ZIP below.** It includes the game data, prepared HD graphics, installer and bilingual manual. You can start playing without importing a separate copy.
+
+| Computer | System requirement | DarkFront HD 1.3.0 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [Apple Silicon 磁盘映像](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg) | macOS 11 或更新 |
-| Mac · Intel | [Intel 磁盘映像](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Intel.dmg) | macOS 10.13 或更新 |
-| Windows · 64 位 | [安装版](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Setup.exe) · [免安装版](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Portable.zip) | Windows 7 SP1、8.1、10 或 11 |
+| Mac with Apple silicon (M series) | macOS 11 or later | [Download for Apple silicon · 389 MiB](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-M-series.zip) |
+| Mac with an Intel processor | macOS 10.13 or later | [Download for Intel Mac · 389 MiB](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-Intel.zip) |
+| Windows PC | 64-bit Windows 7 SP1, 8.1, 10 or 11 | [Download for Windows · 391 MiB](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Windows-7-10-11.zip) |
 
-需要 OpenGL 3.3，首次处理预留约 1.5 GB 空间。下载后可核对 [SHA-256 校验值](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/SHA256SUMS.txt)。各版本均附中英文离线手册 `Manual.html`。
+On a Mac, open **Apple menu → About This Mac**. If the chip name starts with Apple M, choose Apple silicon. If the processor says Intel, choose Intel Mac. All versions need a graphics driver with **OpenGL 3.3**.
 
-1. **打开运行器。** 在 Mac 上将应用拖入“应用程序”。Windows 可运行安装程序，或解压免安装版后打开 `DarkFrontHD.exe`。
-2. **选择游戏。** 拖入包含 `mk.exe`（887,296 字节）的中文版游戏目录、光盘映像或压缩包。若提示缺少影片，请再选择原版光盘或其映像。
-3. **准备高清画面。** 程序在本机生成高清资源。点“现在就玩”可以先进入游戏，剩余工作下次启动时继续。
+If a direct link fails, open [Releases → Assets](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0) and choose the ZIP with **Complete** and your platform in its name. GitHub’s **Code → Download ZIP** and **Source code** links contain the project source. [SHA-256 checksums](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/SHA256SUMS.txt) cover all seven packages.
+
+### Install
+
+**macOS**
+
+1. Double-click the downloaded ZIP to extract it. If Safari already extracted it, open the resulting folder.
+2. Open `DarkFront HD Mac M-series.dmg` or `DarkFront HD Mac Intel.dmg`. Drag **DarkFront HD** onto **Applications** and let the copy finish.
+3. Eject the disk image. Start **DarkFront HD** from **Applications**. The app is not notarized by Apple. If macOS blocks it, verify the download and review **System Settings → Privacy & Security** before deciding whether to allow it.
+
+**Windows**
+
+1. Right-click the downloaded ZIP and choose **Extract All**.
+2. In the extracted folder, run `DarkFront HD Windows Setup.exe` and follow the installer. The installer is unsigned, so Windows may show a warning. Verify the download before proceeding.
+3. Launch **DarkFront HD** from the desktop shortcut. Open `Manual.html` in the extracted folder for controls and troubleshooting.
+
+**First launch**　The complete edition opens the game directly. If you see a prompt for `mk.exe`, confirm that you installed a **Complete** ZIP. The smaller player-only builds ask for your own files.
 
 <details>
-<summary>查看首次启动的导入界面</summary>
+<summary>Already have the Chinese game? Download the standalone player (18–23 MiB)</summary>
 
-![DarkFront HD 首次启动，可选择游戏文件夹或文件](docs/screenshots/first-run.webp)
+[Apple silicon DMG](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg) · [Intel DMG](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Intel.dmg) · [Windows installer](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Setup.exe) · [Windows portable ZIP](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Portable.zip)
+
+Install the DMG or EXE directly. For the portable ZIP, extract everything and run `DarkFrontHD.exe`. Select the folder containing the Chinese `mk.exe` (887,296 bytes), an image or an archive. Provide the original disc movies if prompted. Allow about 1.5 GB of free space while the player prepares the HD graphics. [Import instructions](docs/GUIDE.md#first-start)
+
+![Standalone player asking for a game folder or file](docs/screenshots/first-run.webp)
 
 </details>
 
-## 第一关实机画面
+### Screenshots
 
-| 编队与视野 | 拉近查看工程机甲 |
+| First mission · squad selection | Zoomed view · construction menu |
 | :---: | :---: |
-| [![框选战斗机甲后，画面显示编队和基地周边的视野](docs/screenshots/battlefield.webp)](docs/screenshots/battlefield.webp) | [![放大总部附近的工程机甲，右侧显示可建造的设施](docs/screenshots/construction.webp)](docs/screenshots/construction.webp) |
+| [![Squad selected around the headquarters](docs/screenshots/battlefield.webp)](docs/screenshots/battlefield.webp) | [![A construction unit and available buildings](docs/screenshots/construction.webp)](docs/screenshots/construction.webp) |
 
-- **视野与缩放**　默认 16∶9 视野比原版 640 × 480 模式宽约 60%。滚轮缩放，按 `H` 回到总部。
-- **三维机甲**　49 个部件实时组合，步行、车轮和履带各有动作。地形、建筑和菜单从本地素材放大四倍。
-- **移动节奏**　敌我双方的机甲默认半速移动。工程机甲采集也会变慢，武器装填、伤害和任务时限保持原值。想恢复原速，在 [settings.txt](docs/GUIDE.zh-CN.md#设置) 中改为 `mech-speed = 100`，重启生效。
+Use the wheel to zoom and press **H** to return to headquarters. Units on both sides move at half speed by default. Damage, reload times and mission clocks keep their original values. Set `mech-speed = 100` in [settings.txt](docs/GUIDE.md#settings) and restart to restore the original pace.
 
-当前仅支持中文版单机游戏。了解[鼠标操作与快捷键](docs/GUIDE.zh-CN.md#鼠标)、[移动与伤害计算](docs/GUIDE.zh-CN.md#移动系统)，或查看[常见问题](docs/GUIDE.zh-CN.md#遇到问题时)。
+**Test coverage**　The Apple silicon build reached the first mission on macOS 27.3. The Intel Mac and Windows packages passed file and dependency checks. Native gameplay on those systems remains unverified.
 
-## 开发与许可
+[Controls](docs/GUIDE.md#keyboard-shortcuts) · [Troubleshooting](docs/GUIDE.md#if-something-does-not-work) · [Build and test](docs/BUILDING.md) · [How it works](docs/HOW-IT-WORKS.md) · [Changelog](CHANGELOG.md)
 
-运行器用 C 编写。内置 x86 解释器执行原版程序，SDL2 处理窗口、输入和声音，OpenGL 绘制战场。可从[运行原理](docs/HOW-IT-WORKS.md)、[构建与测试](docs/BUILDING.md)和[部件数据表](docs/RULES.md#parts)开始阅读。
+The player code uses the [MIT license](LICENSE), with [separate terms for third-party components](THIRD_PARTY_NOTICES.md). The personal-use request leaves those licenses unchanged. The code license excludes the original game and media.
 
-项目代码沿用 [MIT 许可](LICENSE)，第三方组件遵循[各自许可](THIRD_PARTY_NOTICES.md)。上面的使用倡议不改变这些许可。实机截图仅用于演示，游戏本体和原始素材不在代码许可范围内。详见[免责声明](docs/GUIDE.zh-CN.md#免责声明)。
+---
+
+## 简体中文
+
+[Back to English](#english)　 |　 [下载完整版](#下载完整版) · [安装与启动](#安装与启动) · [实机画面](#实机画面) · [中文手册](docs/GUIDE.zh-CN.md)
+
+在 **macOS 和 Windows** 上重玩目标软件 1998 年的即时战略游戏《铁甲风暴：黑色战线》。从 49 个部件中挑选底盘、机身和武器，再拉近视角，看自己组装的机甲走上战场。游戏为中文版，目前支持单机模式。
+
+![八种三维机甲组合，展示轮式、履带式和多足底盘](docs/machines.png)
+
+> **仅供个人学习与怀旧，请勿用于盈利、转售或二次传播。** 本项目为非官方爱好者作品，原版游戏及音视频归各自权利人所有。
+
+### 下载完整版
+
+**按电脑类型下载下表中的一个 ZIP 即可。** 完整包内含游戏数据、已生成的高清资源、安装程序和中英文手册，安装后直接启动，无需另行导入游戏。
+
+| 电脑类型 | 系统要求 | DarkFront HD 1.3.0 |
+| --- | --- | --- |
+| Apple 芯片 Mac（M 系列） | macOS 11 或更新 | [下载 M 系列完整版 · 389 MiB](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-M-series.zip) |
+| Intel 处理器 Mac | macOS 10.13 或更新 | [下载 Intel Mac 完整版 · 389 MiB](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-Intel.zip) |
+| Windows 电脑 | 64 位 Windows 7 SP1、8.1、10 或 11 | [下载 Windows 完整版 · 391 MiB](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Windows-7-10-11.zip) |
+
+**如何判断 Mac 型号？** 点左上角苹果菜单 → **关于本机**。芯片名称以 Apple M 开头，选 M 系列。处理器显示 Intel，选 Intel 版。所有版本都需要支持 **OpenGL 3.3** 的显卡和驱动。
+
+若直接下载失败，请打开 [Releases → Assets](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0)，选择文件名含 **Complete** 和对应平台的 ZIP。页面上方的 **Code → Download ZIP** 和 **Source code** 是源码包，无法直接安装游戏。七个下载包均可核对 [SHA-256 校验值](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/SHA256SUMS.txt)。
+
+### 安装与启动
+
+**macOS**
+
+1. 双击下载的 ZIP 解压。如果 Safari 已自动解压，直接打开解压后的文件夹。
+2. 双击 `DarkFront HD Mac M-series.dmg` 或 `DarkFront HD Mac Intel.dmg`，将 **DarkFront HD** 拖到 **Applications（应用程序）**，等待复制完成。
+3. 推出磁盘映像，在“应用程序”里启动 **DarkFront HD**。应用未经 Apple 公证，若系统拦截，请先核对文件来源和校验值，再到“系统设置 → 隐私与安全性”查看提示并决定是否允许打开。
+
+**Windows**
+
+1. 右键单击下载的 ZIP，选择 **全部提取**。
+2. 打开解压后的文件夹，双击 `DarkFront HD Windows Setup.exe`，按照向导安装。安装程序未签名，Windows 可能提示风险，请先核对来源和校验值。
+3. 双击桌面上的 **DarkFront HD** 快捷方式启动。解压目录里的 `Manual.html` 包含操作说明与常见问题。
+
+**首次启动**　完整版会直接进入游戏。如果出现选择 `mk.exe` 的窗口，请确认安装的是带 **Complete** 字样的完整包。体积较小的独立运行器需要自备游戏。
+
+<details>
+<summary>已有中文版游戏？下载独立运行器（约 18–23 MiB）</summary>
+
+[Mac M 系列 DMG](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg) · [Mac Intel DMG](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Intel.dmg) · [Windows 安装版](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Setup.exe) · [Windows 免安装版](https://github.com/SkyeZzzs/darkfront-hd/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Portable.zip)
+
+Mac 打开 DMG 并拖入应用程序，Windows 运行安装程序或完整解压免安装版后打开 `DarkFrontHD.exe`。首次启动选择包含中文版 `mk.exe`（887,296 字节）的游戏文件夹、映像或压缩包。按需提供原版光盘影片，预留约 1.5 GB 空间生成高清资源。[详细导入说明](docs/GUIDE.zh-CN.md#第一次启动)
+
+![独立运行器首次导入界面](docs/screenshots/first-run.webp)
+
+</details>
+
+### 实机画面
+
+| 第一关 · 编队与视野 | 拉近查看工程机甲与建造菜单 |
+| :---: | :---: |
+| [![总部附近的战斗机甲编队](docs/screenshots/battlefield.webp)](docs/screenshots/battlefield.webp) | [![选中工程机甲后，右侧显示可建造的设施](docs/screenshots/construction.webp)](docs/screenshots/construction.webp) |
+
+滚轮缩放视野，按 **H** 返回总部。敌我机甲默认半速移动，伤害、装填时间和任务时限保持原值。要恢复原速，在 [settings.txt](docs/GUIDE.zh-CN.md#设置) 中设为 `mech-speed = 100`，重启生效。
+
+**验证情况**　Apple 芯片版已在 macOS 27.3 进入第一关。Intel Mac 和 Windows 包已通过文件及依赖检查，尚未在对应真机上验证游戏运行。
+
+[快捷键](docs/GUIDE.zh-CN.md#快捷键) · [常见问题](docs/GUIDE.zh-CN.md#遇到问题时) · [编译与测试](docs/BUILDING.md) · [运行原理](docs/HOW-IT-WORKS.md) · [更新记录](CHANGELOG.md)
+
+运行器代码沿用 [MIT 许可](LICENSE)，第三方组件遵循[各自许可](THIRD_PARTY_NOTICES.md)。个人使用倡议不改变这些许可。代码许可不涉及原版游戏和音视频。

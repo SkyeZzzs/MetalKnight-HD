@@ -6,7 +6,7 @@ An HD player for **Metal Knight: Dark Front** (铁甲风暴：黑色战线, Obje
 
 ![The machines as real-time 3D models](machines.png)
 
-> **The game itself is not included.** You need your own copy of Metal Knight: Dark Front. At the first start, DarkFront HD asks where it is, copies the files it needs and prepares the HD pictures on your own computer. Nothing is uploaded.
+> **For personal use.** Please avoid commercial use or redistribution. Complete packages start with game data and HD graphics in place. The standalone player requires your own copy of the game.
 
 [What it changes](#what-this-version-changes) · [Download](#download) · [First start](#first-start) · [Mouse](#mouse) · [Keyboard shortcuts](#keyboard-shortcuts) · [Settings](#settings) · [How movement works](#how-movement-works) · [How damage works](#how-damage-works) · [Disclaimer](#disclaimer)
 
@@ -30,7 +30,9 @@ The original `mk.exe` runs unmodified inside a small x86 interpreter. No Windows
 
 ## Download
 
-Get the file for your computer from the [Releases](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0) page.
+For the **complete edition**, follow the [download and installation steps](../README.md#download). Extract the ZIP and open the DMG or Windows setup program inside. After installation you can skip to [Mouse](#mouse).
+
+For the **standalone player**, choose one of these four smaller files on the [Releases](https://github.com/SkyeZzzs/darkfront-hd/releases/tag/v1.3.0) page.
 
 | Computer | File |
 | --- | --- |
@@ -45,19 +47,19 @@ You need a graphics card with OpenGL 3.3 and about 1.5 GB of free disk space dur
 
 ### Mac
 
-1. Open the `.dmg` and drag **DarkFront HD** to **Applications**.
+1. If you downloaded a Complete ZIP, extract it first. Open the `.dmg` and drag **DarkFront HD** to **Applications**.
 2. Open it. If macOS says that it cannot check the app, that is because this build is not notarized by Apple. Allow it once: **System Settings → Privacy & Security → Open Anyway** (on macOS 14 and older you can also hold Control, click the app and choose **Open**).
 
 ### Windows
 
-1. Run the setup program. No administrator rights are needed.
-2. If Windows shows "Windows protected your PC", click **More info → Run anyway**. The message appears because the program has no paid certificate.
+1. Extract the ZIP if applicable. Run the setup program, or open `DarkFrontHD.exe` in the portable edition.
+2. The installer is unsigned. If Windows displays a warning, verify the source and SHA-256 checksum before proceeding.
 
 Windows 7 needs Service Pack 1 and a graphics driver with OpenGL 3.3. Intel HD 2000/3000 graphics do not have it.
 
 ## First start
 
-Choose (or drop onto the window) one of these:
+Complete packages start directly. Only the standalone player needs this import step. Choose a source or drop it onto the window.
 
 - the installed game folder, the one with `mk.exe`
 - a folder with disc or hard disk images (`.iso`, `.img`, `.bin` + `.cue`)
@@ -238,9 +240,9 @@ The code in this repository is under the [MIT licence](../LICENSE), except the p
 
 **Unofficial fan project.** DarkFront HD is not made, supported or approved by Object Software (目标软件), its successors or any publisher of the game. *Metal Knight*, *Dark Front*, 铁甲风暴, 黑色战线 and everything in the game belong to their owners. The names are used here only to say which game this program works with. The 3D models were newly made for this project after the look of the machines in the game; the rights to the original designs stay with their owners.
 
-**Game files.** The screenshots illustrate gameplay with a local copy. The repository and release packages exclude the original game files. Please keep game files and download links out of issues.
+**Game files.** The screenshots illustrate gameplay with a local copy. The source tree and the four standalone player packages exclude the original game files. The three Complete ZIPs include the data needed to play. Please keep game files and download links out of issues.
 
-**Use your own copy.** You need a lawfully obtained copy of the game. You are responsible for following its licence terms and the law of your country.
+**Game rights.** Use only material you are entitled to use. The original game and its media are separate from the MIT-licensed player.
 
 **Do not pass on the prepared files.** The files that the program makes on your computer (`game`, `films`, `music`, `pictures.dat`) come from the original game. They are meant for your own private use. Do not upload or share them.
 
