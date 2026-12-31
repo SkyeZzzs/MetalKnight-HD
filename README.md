@@ -6,6 +6,8 @@
 
 Play the 1998 real-time strategy game **Metal Knight: Dark Front** in **English or Simplified Chinese** on macOS and Windows. Lead one of three armies, build your own mechs from 49 interchangeable parts and zoom in to see them walk, roll or fly across the battlefield. Single-player only.
 
+> **By default, all friendly and enemy mechs move 50% slower than in the original game.** Ground and air units take twice as long to cover the same distance. **Damage per hit is unchanged** and uses the [original damage formula](docs/GUIDE.md#how-damage-works). Reload times, projectile speeds and mission timers also stay the same.
+
 ![Eight builds combining wheels, tracks and articulated legs with different weapons](docs/machines.png)
 
 > **For personal use.** Please avoid commercial use, resale and redistribution. This is an unofficial fan project. The original game and media belong to their respective owners.
@@ -71,9 +73,11 @@ Install the DMG or EXE directly. For the portable ZIP, extract everything and ru
 | **Select a squad** | **Zoom in to build** |
 | [![Squad selected around the headquarters](docs/screenshots/battlefield.webp)](docs/screenshots/battlefield.webp) | [![A construction unit and available buildings](docs/screenshots/construction.webp)](docs/screenshots/construction.webp) |
 
-Use the wheel to zoom and press **H** to return to headquarters. Units on both sides move at half speed by default. Damage, reload times and mission clocks keep their original values. Set `mech-speed = 100` in [settings.txt](docs/GUIDE.md#settings) and restart to restore the original pace.
+Use the wheel to zoom and press **H** to return to headquarters. To restore the original movement speed, change `mech-speed = 50` to `mech-speed = 100` in [settings.txt](docs/GUIDE.md#settings) and restart.
 
 Drag from the arrow tip to select a group. The game adjusts to the current display scale automatically. Press **Cmd+I** on Mac or **Ctrl+I** on Windows to see the window size, refresh rate and actual frame rate.
+
+![Press at the arrow tip, drag across both mechs, then release to see their green health bars](docs/screenshots/drag.webp)
 
 ### Compatibility checks
 
@@ -91,6 +95,8 @@ The player code uses the [MIT license](LICENSE), with [separate terms for third-
 [Back to English](#english)　 |　 [下载完整版](#下载完整版) · [安装与启动](#安装与启动) · [实机画面](#实机画面) · [中文手册](docs/GUIDE.zh-CN.md)
 
 在 **macOS 和 Windows** 上用**简体中文或英文**重玩 1998 年的即时战略游戏《铁甲风暴：黑色战线》。选择三大阵营之一，从 49 个部件中挑选底盘、机身和武器，再拉近视角，看自己组装的机甲走上战场。目前支持单机模式。
+
+> **敌我双方所有机甲的默认移动速度均比原版降低 50%。** 地面机甲和飞行机甲走完相同距离所需的时间是原来的两倍。**单次命中的伤害不变，仍按[原版伤害公式](docs/GUIDE.zh-CN.md#伤害系统)计算。** 装填时间、炮弹飞行速度和任务计时也保持原样。
 
 ![八种三维机甲组合，展示轮式、履带式和多足底盘](docs/machines.png)
 
@@ -157,9 +163,11 @@ Mac 打开 DMG 并拖入应用程序，Windows 运行安装程序或完整解压
 | **第一关的机甲编队** | **拉近查看建造菜单** |
 | [![总部附近的战斗机甲编队](docs/screenshots/battlefield-zh.webp)](docs/screenshots/battlefield-zh.webp) | [![选中工程机甲后，右侧显示可建造的设施](docs/screenshots/construction-zh.webp)](docs/screenshots/construction-zh.webp) |
 
-滚轮缩放视野，按 **H** 返回总部。敌我机甲默认半速移动，伤害、装填时间和任务时限保持原值。要恢复原速，在 [settings.txt](docs/GUIDE.zh-CN.md#设置) 中设为 `mech-speed = 100`，重启生效。
+滚轮缩放视野，按 **H** 返回总部。要恢复原版移动速度，请在 [settings.txt](docs/GUIDE.zh-CN.md#设置) 中把 `mech-speed = 50` 改为 `mech-speed = 100`，重启游戏即可。
 
 按住左键，从箭头尖端开始框选。游戏会自动适应当前窗口和屏幕缩放比例。Mac 按 **Cmd+I**、Windows 按 **Ctrl+I** 可查看窗口尺寸、屏幕刷新率和实际帧率。
+
+![从左到右分别为按下左键、拖动框选、松手后两台机甲出现绿色血条](docs/screenshots/drag.webp)
 
 ### 兼容性验证
 

@@ -89,7 +89,7 @@ The game adjusts to the current window size and display scale automatically. Pre
 | | |
 | --- | --- |
 | Left click | select; with something selected: move, attack or work there |
-| Drag with the left button | select a group |
+| Drag with the left button | [select a group](screenshots/drag.webp) |
 | Right click | cancel the selection or the current order |
 | Mouse at the edge | move over the battlefield |
 | Mouse wheel | zoom |
