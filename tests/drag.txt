@@ -1,0 +1,56 @@
+# 1. 1280×720 逻辑窗口。普通屏幕按 1 倍、Retina 按 2 倍采样。
+4000 shot index
+1200 gmove 320 240
+400 gclick 320 240
+4900 shot faction
+500 gmove 320 140
+800 gclick 320 140
+3800 shot level
+800 gclick 320 140
+5600 shot map
+600 gmove 268 245
+1600 shot brief
+900 gclick 268 245
+3700 gmove 400 300
+2200 shot battle
+# 2. 同一按下点，停住、慢拖、快拖和反向拖动
+300 pointer 0 239 193
+300 shot anchor
+180 pointer 1 239 193
+500 shot still
+100 pointer 0 330 250
+180 shot slow
+20 pointer 0 479 295
+300 shot forward
+30 pointer -1 479 295
+500 shot pair
+180 pointer 3 350 250
+100 pointer -3 350 250
+350 pointer 1 479 295
+1 pointer 0 239 193
+300 shot reverse
+60 pointer -1 239 193
+500 shot reversed
+150 pointer 3 350 250
+80 pointer -3 350 250
+# 3. 窗口改变尺寸后不等待重绘就按下，再把光标移开
+500 winsize 960 540
+1 pointer 1 220 170
+1 pointer -1 220 170
+1 pointer 0 315 210
+600 shot resized
+200 pointer 3 275 214
+100 pointer -3 275 214
+450 winsize 1280 720
+# 4. 在缩放过程中按住拖动，让镜头和选框稳定在按下时的位置
+800 pointer 0 239 193
+300 zoom 4
+60 shot scaling
+20 pointer 1 239 193
+40 pointer 0 600 325
+100 shot zoomStart
+150 shot zoomHold
+800 shot zoomEnd
+30 pointer -1 600 325
+500 shot released
+200 end

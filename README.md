@@ -73,6 +73,8 @@ Install the DMG or EXE directly. For the portable ZIP, extract everything and ru
 
 Use the wheel to zoom and press **H** to return to headquarters. Units on both sides move at half speed by default. Damage, reload times and mission clocks keep their original values. Set `mech-speed = 100` in [settings.txt](docs/GUIDE.md#settings) and restart to restore the original pace.
 
+Drag from the arrow tip to select a group. The game adjusts to the current display scale automatically. Press **Cmd+I** on Mac or **Ctrl+I** on Windows to see the window size, refresh rate and actual frame rate.
+
 ### Compatibility checks
 
 - **Mac** · Tested both languages through the first mission on Apple silicon (macOS 27.3), including loading an English save in Chinese.
@@ -156,6 +158,8 @@ Mac 打开 DMG 并拖入应用程序，Windows 运行安装程序或完整解压
 | [![总部附近的战斗机甲编队](docs/screenshots/battlefield-zh.webp)](docs/screenshots/battlefield-zh.webp) | [![选中工程机甲后，右侧显示可建造的设施](docs/screenshots/construction-zh.webp)](docs/screenshots/construction-zh.webp) |
 
 滚轮缩放视野，按 **H** 返回总部。敌我机甲默认半速移动，伤害、装填时间和任务时限保持原值。要恢复原速，在 [settings.txt](docs/GUIDE.zh-CN.md#设置) 中设为 `mech-speed = 100`，重启生效。
+
+按住左键，从箭头尖端开始框选。游戏会自动适应当前窗口和屏幕缩放比例。Mac 按 **Cmd+I**、Windows 按 **Ctrl+I** 可查看窗口尺寸、屏幕刷新率和实际帧率。
 
 ### 兼容性验证
 

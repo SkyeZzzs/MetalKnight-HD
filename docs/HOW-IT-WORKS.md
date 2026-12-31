@@ -58,6 +58,10 @@ None of them contains a picture of the original game.
 
 `tests/run.sh tests/first-mission.txt DATA_FOLDER` starts the Linux version without a screen, begins the first mission and saves pictures at each step. `DATA_FOLDER` is a folder that a first start has prepared.
 
+`tests/run.sh tests/drag.txt DATA_FOLDER` uses a 1280 × 720 logical window and sends SDL pointer events through the regular game input path. It compares the arrow tip and the first corner of the selection box at the pixel level, then checks the selected units from their health bars. It tests both drag directions, a click immediately after resizing and a drag during a zoom. To check raw screenshots on any platform, run `python3 tests/check-pointer.py SHOTS_FOLDER` before converting the PPM files.
+
+`pointer 0 x y` moves the pointer in window coordinates. Buttons `1` and `3` press left and right, and `-1` and `-3` release them. `winsize w h` resizes the window. `MKHIDDEN=1` hides the window for scripted tests. `HZ` sets the simulated clock in these tests. It does not change the display's refresh rate.
+
 Set `MKLANG=en` or `MKLANG=zh` and `MKCHOICE=1` to capture the language screen in scripted tests. The `voices` command compares each English PCM recording to the sound buffers loaded by the game. Expect 28 matches in English and zero in Chinese. Use `filmshot gen0 10005` for a title card or `filmshot a0 92400` for a dialogue subtitle. The second argument is milliseconds from the start of the film.
 
 The environment variable `MKSCRIPT` names the script file that replaces the mouse. A line is `<milliseconds after the last line> <command>`:

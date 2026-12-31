@@ -69,6 +69,7 @@ void gfx_repack(void);
 void scene_hooks(void);
 void scene_init(void);
 int scene_active(void);
+void scene_resize(int w, int h);
 void scene_draw(int ww, int wh, int rx, int ry, int rw, int rh);
 void scene_step(void);
 void scene_level(int l);  // 画质等级：0 = 高，1 = 中，2 = 低

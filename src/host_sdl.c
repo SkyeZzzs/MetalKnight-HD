@@ -129,11 +129,10 @@ static void snap(const char *n) {
         fwrite(d + y * ww * 3, 1, ww * 3, f);
     fclose(f);
     free(d);
-    h_log("[%.0f/%.0f] shot %s (%llu frames, %d game steps)\n", 1000 + frames * 16.6667, gclock, n, (unsigned long long)frames,
+    h_log("[%.0f/%.0f] shot %s (%llu frames, %d game steps)\n", 1000 + frames * dt_ms, gclock, n, (unsigned long long)frames,
           scene_stat(0));
 }
 // ---------- 鼠标：窗口坐标 → 游戏坐标 ----------
-static float mx, my;
 float host_mx, host_my;
 void unmap_mouse(int gx, int gy, float *x, float *y);
 static void unmap(void) {
@@ -159,18 +158,43 @@ static int menu_map(float x, float y, int *gx, int *gy) {
     return 1;
 }
 static u32 lp(void) {
-    return (mouse_x & 0xffff) | (mouse_y << 16);
+    return (mouse_x & 0xffff) | ((u32)mouse_y << 16);
 }
 static u32 mkf(void) {
     return (keys[1] ? 1 : 0) | (keys[2] ? 2 : 0) | (keys[16] ? 4 : 0) | (keys[17] ? 8 : 0);
 }
 static void mouse_at(float x, float y) {
-    mx = host_mx = x;
-    my = host_my = y;
+    host_mx = x;
+    host_my = y;
     if (scene_active())
         map_mouse(x, y, &mouse_x, &mouse_y);
     else
         menu_map(x, y, &mouse_x, &mouse_y);
+}
+// SDL 的坐标以窗口为准。切换全屏或跨屏后，输入可能比下一次重绘先到。
+// 同时读取窗口和实际画布，移动、按下和松开都用这一组尺寸，边缘仍可触发卷屏。
+static int mouse_window(int x, int y) {
+    int w, h, pw, ph;
+    SDL_GetWindowSize(win, &w, &h);
+    SDL_GL_GetDrawableSize(win, &pw, &ph);
+    if (w < 1 || h < 1 || pw < 1 || ph < 1)
+        return -1;
+    ww = pw;
+    wh = ph;
+    scene_resize(ww, wh);
+    float px = x <= 0 ? 0 : x >= w - 1 ? pw - 1 : x * (float)pw / w;
+    float py = y <= 0 ? 0 : y >= h - 1 ? ph - 1 : y * (float)ph / h;
+    int changed = px != host_mx || py != host_my, gx = mouse_x, gy = mouse_y;
+    mouse_at(px, py);
+    return changed || gx != mouse_x || gy != mouse_y;
+}
+static void mouse_refresh(void) {
+    if (!test_mode && SDL_GetMouseFocus() == win) {
+        int x, y;
+        SDL_GetMouseState(&x, &y);
+        if (mouse_window(x, y) > 0 && main_wnd)
+            post_msg(main_wnd, 0x200, mkf(), lp());
+    }
 }
 static int tap;
 static double dn_t[2];
@@ -486,13 +510,10 @@ static void ev_pump(void) {
             if (++quit_ask > 1)
                 host_quit(0);
             break;
-        case SDL_MOUSEMOTION: {
-            int lw, lh;
-            SDL_GetWindowSize(win, &lw, &lh);
-            mouse_at(e.motion.x * (float)(ww - 1) / (lw > 1 ? lw - 1 : 1), e.motion.y * (float)(wh - 1) / (lh > 1 ? lh - 1 : 1));
-            post_msg(main_wnd, 0x200, mkf(), lp());
+        case SDL_MOUSEMOTION:
+            if (mouse_window(e.motion.x, e.motion.y) >= 0)
+                post_msg(main_wnd, 0x200, mkf(), lp());
             break;
-        }
         case SDL_MOUSEBUTTONDOWN:
         case SDL_MOUSEBUTTONUP:
             if (!focus_on) {
@@ -501,13 +522,15 @@ static void ev_pump(void) {
                 break;
             }
             if (e.button.button == 1 || e.button.button == 3) {
-                int lw, lh;
-                SDL_GetWindowSize(win, &lw, &lh);
-                float bx = e.button.x * (float)(ww - 1) / (lw > 1 ? lw - 1 : 1),
-                      by = e.button.y * (float)(wh - 1) / (lh > 1 ? lh - 1 : 1);
-                int moved = fabsf(bx - host_mx) > .5f || fabsf(by - host_my) > .5f;
-                if (moved)
-                    mouse_at(bx, by);
+                int moved = mouse_window(e.button.x, e.button.y);
+                if (moved < 0) {
+                    // 窗口最小化期间没有可用的画布，不沿用旧坐标发送点击。
+                    if (e.type == SDL_MOUSEBUTTONUP) {
+                        scene_btn(-1, 0, 0);
+                        keys[1] = keys[2] = up_wait[0] = up_wait[1] = 0;
+                    }
+                    break;
+                }
                 // 菜单和地图要先知道鼠标在哪里才接受点击；换画面后鼠标没动过时补发一次
                 if (moved || (!in_battle && e.type == SDL_MOUSEBUTTONDOWN))
                     post_msg(main_wnd, 0x200, mkf(), lp());
@@ -534,6 +557,7 @@ static void ev_pump(void) {
                     fit_window();
                 set_vsync();
                 set_grab();
+                mouse_refresh();
                 break;
             }
             if ((m & CMD) && e.key.keysym.sym == 'i') {
@@ -567,6 +591,9 @@ static void ev_pump(void) {
                 got_focus(1);
             } else if (e.window.event == 18)
                 set_vsync();
+            // 窗口大小、鼠标进入、重新获得焦点或更换显示器，静止的指针也要重新定位。
+            if (e.window.event == 6 || e.window.event == 10 || e.window.event == 12 || e.window.event == 18)
+                mouse_refresh();
             break;
         }
 }
@@ -594,11 +621,30 @@ static void check_voices(void) {
 }
 static void view_film(const char *n, int seek);
 static void script(void) {
-    if (iev < nev && ev[iev].t <= 1000 + frames * 16.6667) {
+    if (iev < nev && ev[iev].t <= 1000 + frames * dt_ms) {
         char *c = ev[iev++].c;
-        int x, y;
+        int x, y, button;
         char n[60];
-        if (sscanf(c, "gmove %d %d", &x, &y) == 2) {
+        if (sscanf(c, "pointer %d %d %d", &button, &x, &y) == 3) {
+            // 仅在测试脚本中向本窗口的 SDL 队列送入逻辑坐标，走与真实鼠标相同的路径。
+            SDL_Event e = { 0 };
+            if (button == 0) {
+                e.type = SDL_MOUSEMOTION;
+                e.motion.x = x;
+                e.motion.y = y;
+            } else if (button == 1 || button == -1 || button == 3 || button == -3) {
+                e.type = button > 0 ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
+                e.button.button = abs(button);
+                e.button.state = button > 0;
+                e.button.x = x;
+                e.button.y = y;
+            } else
+                die("invalid pointer event");
+            if (SDL_PushEvent(&e) < 1)
+                die("SDL pointer event failed");
+        } else if (sscanf(c, "winsize %d %d", &x, &y) == 2 && x >= 640 && x <= 4096 && y >= 360 && y <= 2160 && x >= y)
+            SDL_SetWindowSize(win, x, y);
+        else if (sscanf(c, "gmove %d %d", &x, &y) == 2) {
             mouse_x = x;
             mouse_y = y;
             unmap();
@@ -646,7 +692,7 @@ static void script(void) {
             extern int no_gl;
             no_gl = 1;
         } else if (!strncmp(c, "mark", 4)) {
-            h_log("[%.0f/%.0f] mark %d  slowest %.1f ms, of %d pictures over 6/9/13.3 ms: %d %d %d\n", 1000 + frames * 16.6667,
+            h_log("[%.0f/%.0f] mark %d  slowest %.1f ms, of %d pictures over 6/9/13.3 ms: %d %d %d\n", 1000 + frames * dt_ms,
                   gclock, scene_stat(0), pt_max, pt_n[0], pt_n[1], pt_n[2], pt_n[3]);
             pt_max = 0;
             memset(pt_n, 0, sizeof pt_n);
@@ -823,11 +869,11 @@ static void frame(void) {
     if (test_mode && skip > 1) {
         off = frames % skip != 0;
         for (int k = iev; k < nev && k < iev + 6; k++)
-            if ((!strncmp(ev[k].c, "shot", 4) || !strncmp(ev[k].c, "mir", 3)) && ev[k].t <= 1000 + (frames + pre) * 16.6667)
+            if ((!strncmp(ev[k].c, "shot", 4) || !strncmp(ev[k].c, "mir", 3)) && ev[k].t <= 1000 + (frames + pre) * dt_ms)
                 off = 0;
         ov_off = off && (frames + 1) % skip != 0;
         for (int k = iev; k < nev && k < iev + 6; k++)
-            if ((!strncmp(ev[k].c, "shot", 4) || !strncmp(ev[k].c, "mir", 3)) && ev[k].t <= 1000 + (frames + pre + 6) * 16.6667)
+            if ((!strncmp(ev[k].c, "shot", 4) || !strncmp(ev[k].c, "mir", 3)) && ev[k].t <= 1000 + (frames + pre + 6) * dt_ms)
                 ov_off = 0;
     }
     if (off) {
@@ -849,7 +895,15 @@ static void frame(void) {
     double tf0 = host_time();
     if (t_swap > 0)
         tm_add(0, tf0 - t_swap);
-    SDL_GL_GetDrawableSize(win, &ww, &wh);
+    int pw, ph;
+    SDL_GL_GetDrawableSize(win, &pw, &ph);
+    if (pw < 1 || ph < 1)
+        return;
+    if (pw != ww || ph != wh) {
+        ww = pw;
+        wh = ph;
+        mouse_refresh();
+    }
     now_s = gclock * .001;
     gfx_tick();
     if (scene_active()) {
@@ -887,6 +941,10 @@ double host_time(void) {
 }
 void host_size(int *w, int *h) {
     SDL_GL_GetDrawableSize(win, w, h);
+    if (*w < 1 || *h < 1) {
+        *w = ww > 0 ? ww : 800;
+        *h = wh > 0 ? wh : 600;
+    }
 }
 double host_dt(void) {
     return dt_ms;
@@ -899,10 +957,11 @@ void host_view(void) {
     extern int view_w, view_h;
     int w, h;
     host_size(&w, &h);
-    float u = h / 600.f, a = (w - 160 * u) / (h - 32 * u);
+    float u = h / 600.f, a = fmaxf(1.f, (w - 160 * u) / (h - 32 * u));
     int vw = 960, vh = (int)(960 / a / 8 + .5f) * 8;
-    if (vh < 480)
-        vh = 480;
+    // 超宽屏上仍要容纳 600 高的完整侧栏，坐标和侧栏纹理才能一一对应。
+    if (vh < 568)
+        vh = 568;
     if (vh > 840)
         vh = 840;
     view_w = vw + 160;
@@ -1148,7 +1207,8 @@ static int open_window(int small) {
     }
     if (test_mode || small || getenv("WINDOWED"))
         full = 0;
-    win = SDL_CreateWindow("DarkFront HD", 0x2fff0000, 0x2fff0000, W, H, 0x2 | 0x20 | 0x2000 | (full ? 0x1001 : 0));
+    int hidden = test_mode && getenv("MKHIDDEN") ? 0x8 : 0;
+    win = SDL_CreateWindow("DarkFront HD", 0x2fff0000, 0x2fff0000, W, H, 0x2 | 0x20 | 0x2000 | hidden | (full ? 0x1001 : 0));
     if (win)
         ctx = SDL_GL_CreateContext(win);
     if (!win || !ctx || gl_load((void *(*)(const char *))SDL_GL_GetProcAddress)) {
@@ -1167,9 +1227,9 @@ static int open_window(int small) {
     return 1;
 }
 int main(int argc, char **argv) {
-    if (getenv("HZ"))
-        dt_ms = 1000 / atof(getenv("HZ"));  // 测试：假定的屏幕刷新率
     test_mode = getenv("MKSCRIPT") != NULL;
+    if (test_mode && getenv("HZ") && atof(getenv("HZ")) > 0)
+        dt_ms = 1000 / atof(getenv("HZ"));  // 测试：假定的屏幕刷新率
     log_on = getenv("MKLOG") != NULL;
     os_paths(res_dir, save_dir, 1024);
     os_mkdirs(save_dir);
@@ -1220,6 +1280,7 @@ int main(int argc, char **argv) {
     SDL_StopTextInput();
     SDL_ShowCursor(0);
     SDL_GL_GetDrawableSize(win, &ww, &wh);
+    mouse_refresh();
     win_load("mk.exe");
     cpu_init(0x401000, 0xba800);
     patch_init();

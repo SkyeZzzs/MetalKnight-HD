@@ -415,6 +415,7 @@ extern float host_mx,
     host_my;  // ws：每个战场像素占多少屏幕像素；ws0：不放大时的倍率（对话框按它画）；zx,zy：窗的左上角在视野里的位置
 static float bvw, bvh, frx, fry, rx, ry, n_frx, n_fry, n_rx, n_ry;
 static int cam_set;  // bvw,bvh：默认窗大小；frx,fry：卷屏位置的小数部分；rx,ry：放大后窗在默认窗里的位置；n_*：下一次重画时生效
+static int b_in;  // 从战场按下左键到松开为止
 double host_dt(void), host_time(void);
 void host_size(int *w, int *h);
 static void sel_reset(void);
@@ -468,6 +469,13 @@ static void cam_pos(void) {
     if (zy < 0)
         zy = 0;
 }
+// 输入和绘制共用当前镜头。只更新比例及可见边界，不额外推进缩放动画。
+void scene_resize(int w, int h) {
+    if (scene_active() && (w != WW || h != WH)) {
+        layout(w, h);
+        cam_pos();
+    }
+}
 // 当前这一层的消息接收者里，有没有窗口盖住 (x,y)；窗口对象：+1c x,+20 y,+24 宽,+28 高,+2c
 // 面积。没有战场视野的层（弹出确认框等）整个按对话框算
 static struct {
@@ -518,7 +526,7 @@ static int dlg(void) {
 }
 // 滚轮：先到默认大小停一下，另起一次滚动才继续缩小到最宽（960）
 void host_zoom(float d) {
-    if (!in_battle || !scene_on || dlg())
+    if (!in_battle || !scene_on || b_in || dlg())
         return;
     double now = host_time();
     static double last;
@@ -741,23 +749,23 @@ int scene_zoomed(void) {
 }
 // ---------- 左键：点选、下令、框选 ----------
 // 原版每画一帧才读一次鼠标：手快时，框选的起点、单击的目标会差一帧的移动量；选框又是按不放大的画面画的，起点就不在按下的地方。
-// 现在按下、松开的那一刻就换算成地图坐标排队，重画时依次交给原版的判断（414090）；选框由宿主按镜头画。规则不变。菜单、设计画面开着时（414090
-// 没在运行）按的键不排队。
+// 按下时记住屏幕上的起点，松开时按同一个镜头换算两个角。队列里保留各次操作自己的坐标。
+// 选框由宿主直接在屏幕上绘制，选哪些单位仍由原版判断。菜单、设计画面开着时不排队。
 static struct {
     int dn;
-    float x, y;
+    float x, y, start_x, start_y;
     double t;
 } bq[16];
-static int nbq, b_in, b_drop;
+static int nbq, b_drop;
 static double sel_t;
 static struct {
     int on;
-    float x, y;
+    double x, y;  // 保留按下时的相对位置，换屏后再按当前画布取整
     u32 col;
 } dbox;
 u32 gfx_col(int i);
 static int on_field(float x, float y) {
-    return x < wrw && y < wrh && !ui_at(x / ws0, y / ws0, 0);
+    return x >= 0 && y >= 0 && x < wrw && y < wrh && !ui_at(x / ws0, y / ws0, 0);
 }
 static void to_map(float x, float y, float *X, float *Y) {
     if (x > wrw - 1)
@@ -769,7 +777,7 @@ static void to_map(float x, float y, float *X, float *Y) {
 }  // 拖到侧栏或底栏上时，框停在看得见的边缘
 void scene_btn(int dn, float x, float y) {
     if (dn < 0) {
-        b_in = nbq = 0;
+        b_in = nbq = dbox.on = 0;
         b_drop = 1;
         return;
     }
@@ -778,18 +786,23 @@ void scene_btn(int dn, float x, float y) {
         return;
     }
     layout(WW, WH);
-    if (dn)
+    if (dn) {
         b_in = on_field(x, y);
-    else if (b_in)
+        if (!b_in)
+            return;
+        dbox.x = (double)x / WW;
+        dbox.y = (double)y / WH;
+        zoom_t = zoom;  // 停在按下这一帧，避免滚轮惯性把选框下面的机甲带走
+    } else if (b_in)
         b_in = 0;
     else
-        return;
-    if (dn && !b_in)
         return;
     if (nbq < 16) {
         bq[nbq].dn = dn;
         bq[nbq].t = guest_now();
         to_map(x, y, &bq[nbq].x, &bq[nbq].y);
+        if (!dn)
+            to_map(dbox.x * WW, dbox.y * WH, &bq[nbq].start_x, &bq[nbq].start_y);
         nbq++;
     }
 }
@@ -843,9 +856,10 @@ static int h_select(void) {
                 sel_call(t, sf, 0, p);
             sel_call(t, sf, 0, p);
             sel_call(t, sf, 1, p);
-            dbox.x = p[0];
-            dbox.y = p[1];
         } else if (R32(t + 0x34)) {
+            // 按住时允许卷屏，松手时实际选择范围要和最后看到的框一致。
+            R32(t + 0x20) = (int)floorf(bq[i].start_x);
+            R32(t + 0x24) = (int)floorf(bq[i].start_y);
             R32(t + 0x28) = (int)floorf(p[0]) - RS(t + 0x20);
             R32(t + 0x2c) = (int)floorf(p[1]) - RS(t + 0x24);
             sel_call(t, sf, 0, p);
@@ -875,9 +889,9 @@ static int h_dragbox(void) {
 static void dbox_draw(void) {
     if (!dbox.on || !in_battle)
         return;
-    float X, Y;
-    to_map(host_mx, host_my, &X, &Y);
-    float a[4] = { (dbox.x - scx - zx) * ws, (dbox.y - scy - zy) * ws, (X - scx - zx) * ws, (Y - scy - zy) * ws };
+    float a[4] = { dbox.x * WW, dbox.y * WH, host_mx, host_my };
+    for (int i = 0; i < 4; i++)
+        a[i] = fmaxf(0, fminf(a[i], (i & 1 ? wrh : wrw) - 1));
     for (int k = 0; k < 2; k++)
         if (a[k] > a[k + 2]) {
             float v = a[k];
@@ -889,6 +903,11 @@ static void dbox_draw(void) {
     float w = a[2] - a[0], h = a[3] - a[1], th = floorf(ws * .8f + .5f), L = 8 * ws;
     if (w < 2 * ws && h < 2 * ws)
         return;
+    // 四个方向都包含按下的那个像素，右边、下边的绘制终点为开区间。
+    a[2] += 1;
+    a[3] += 1;
+    w += 1;
+    h += 1;
     if (th < 1)
         th = 1;
     float lw = w < L ? w : L, lh = h < L ? h : L;

@@ -447,9 +447,6 @@ int choose_language(const char **from) {
     SDL_ShowCursor(1);
     while (chosen < 0) {
         SDL_Event e;
-        int w, h;
-        SDL_GetWindowSize(win, &w, &h);
-        float s = fmaxf(.001f, fminf(w / 1120.f, h / 700.f));
         while (chosen < 0 && SDL_PollEvent(&e)) {
             if (e.type == SDL_QUIT)
                 return 0;
@@ -473,6 +470,9 @@ int choose_language(const char **from) {
             }
             int move = e.type == SDL_MOUSEMOTION;
             if (move || ((e.type == SDL_MOUSEBUTTONDOWN || e.type == SDL_MOUSEBUTTONUP) && e.button.button == 1)) {
+                int w, h;
+                SDL_GetWindowSize(win, &w, &h);
+                float s = fmaxf(.001f, fminf(w / 1120.f, h / 700.f));
                 float x = (move ? e.motion.x : e.button.x) - w * .5f;
                 float y = (move ? e.motion.y : e.button.y) - h * .5f;
                 int hit = language_hit(560 + x / s, 350 + y / s);

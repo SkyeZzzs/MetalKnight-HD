@@ -7,8 +7,14 @@ set -e
 export MKSCRIPT=$(realpath "$1") MKSAVE=$(realpath "$2")
 cd "$(dirname "$0")/.."
 export MKRES=$PWD/build/linux SHOTS=${SHOTS:-$PWD/build/shots} SKIP=${SKIP:-12} SDL_AUDIODRIVER=dummy LIBGL_ALWAYS_SOFTWARE=1
+if [ "${MKSCRIPT##*/}" = drag.txt ]; then
+    export WIN=1280x720 HZ=${HZ:-75} PRE=${PRE:-3} FIXTIME=1767100000
+fi
 mkdir -p "$SHOTS"
 xvfb-run -a -s "-screen 0 1920x1080x24" build/linux/darkfront-hd
+if [ "${MKSCRIPT##*/}" = drag.txt ]; then
+    python3 tests/check-pointer.py "$SHOTS"
+fi
 python3 - "$SHOTS" <<'P'
 import glob, os, sys
 from PIL import Image

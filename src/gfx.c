@@ -1594,6 +1594,9 @@ void cursor_draw(float x, float y, float s) {
     extern int cursor_hide;
     if (cursor_hide)
         return;
+    // 与选框使用同一条像素取整规则，避免 150% 等比例下的半像素被光栅化到另一侧。
+    x = floorf(x + .5f);
+    y = floorf(y + .5f);
     static u32 c0;
     for (int i = 0; i < ncur; i++) {
         Item a = cur_it[i];
@@ -1609,6 +1612,9 @@ void cursor_draw(float x, float y, float s) {
             Tex *t = tex_res(a.id);
             if (!t->id)
                 continue;
+            // 两种箭头的尖端在纹理左上角。原版的 (-1,-1) 在高清屏会被放大，导致尖端偏离框角。
+            if (a.id == 360 || a.id == 361)
+                a.x = a.y = 0;
             q_quad(t->id, x + (a.x + t->ox) * s, y + (a.y + t->oy) * s, t->aw / t->k * s, t->ah / t->k * s, 0, 0, 1, 1, ~0u,
                    BL_ALPHA);
         } else if (a.kind == 2)

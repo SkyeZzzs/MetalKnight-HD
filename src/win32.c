@@ -1088,13 +1088,13 @@ static int ncls;
 #define WH(h) (&win[((h) - 0x2000) & 63])
 #define ISW(h) ((h) > 0x2000 && (h) < 0x2040 && WH(h)->used)
 typedef struct {
-    u32 h, m, w, l;
+    u32 h, m, w, l, pos;
 } Msg;
 static Msg mq[256];
 static int mqh, mqt;
 static u32 hook_cbt, hook_msg, focus, capture, active;
 u32 main_wnd;
-static u32 msgtime;
+static u32 msgtime, msgpos;
 int quitting;
 static int quit_code;
 int scr_w = 640, scr_h = 480, mouse_x = 320, mouse_y = 240;
@@ -1103,10 +1103,18 @@ void flush_msgs(void) {
     mqh = mqt;
 }
 void post_msg(u32 h, u32 m, u32 w, u32 l) {
+    // 鼠标消息使用事件发生时的位置，尤其是触控板轻点后延迟送出的松开事件。
+    u32 pos = m >= 0x200 && m <= 0x209 ? l : ((u32)mouse_y << 16) | (mouse_x & 0xffff);
+    // 同一次轮询中的连续移动只保留最后一个，给随后到达的按键留出空间。
+    Msg *prev = &mq[(mqt + 255) & 255];
+    if (m == 0x200 && mqh != mqt && prev->m == m && prev->h == h && prev->w == w) {
+        prev->l = prev->pos = pos;
+        return;
+    }
     int n = (mqt + 1) & 255;
     if (n == mqh)
         return;
-    mq[mqt] = (Msg){ h, m, w, l };
+    mq[mqt] = (Msg){ h, m, w, l, pos };
     mqt = n;
 }
 u32 send_msg(u32 h, u32 m, u32 w, u32 l) {
@@ -1304,8 +1312,9 @@ static void putmsg(u32 p, Msg *q) {
     R32(p + 8) = q->w;
     R32(p + 12) = q->l;
     R32(p + 16) = host_ms();
-    R32(p + 20) = mouse_x;
-    R32(p + 24) = mouse_y;
+    msgpos = q->pos;
+    R32(p + 20) = (s16)msgpos;
+    R32(p + 24) = (s16)(msgpos >> 16);
     msgtime = R32(p + 16);
 }
 API(k_PeekMessageA) {
@@ -1639,7 +1648,7 @@ API(k_GetDesktopWindow) {
     RETV(0x2fff, 0);
 }
 API(k_GetMessagePos) {
-    RETV(mouse_x | (mouse_y << 16), 0);
+    RETV(msgpos, 0);
 }
 API(k_GetMessageTime) {
     RETV(msgtime, 0);

@@ -82,6 +82,10 @@ For music, the player reads `Track02.ogg` through `Track12.ogg`, WAV equivalents
 
 ## Mouse
 
+To select a group, press at the **tip of the arrow** and drag. The first corner stays where you pressed. Wheel zoom pauses while you hold the button. At the edge of the screen the map can still scroll. Release to select the units inside the visible box.
+
+The game adjusts to the current window size and display scale automatically. Press **Cmd+I** on Mac or **Ctrl+I** on Windows to see the window size, display refresh rate and frame rate. These can vary between monitors. The battlefield rendering size excludes the side and bottom panels and may be lower at reduced graphics settings.
+
 | | |
 | --- | --- |
 | Left click | select; with something selected: move, attack or work there |
@@ -129,7 +133,7 @@ On a Mac, Alt is the Option key. The first three tables are the keys of the orig
 | --- | --- | --- |
 | Full screen / window | Cmd+F | Alt+Enter |
 | Pictures per second and other figures | Cmd+I | Ctrl+I |
-| Battlefield in 2K or full resolution (screens above 2.5K) | Cmd+R | Ctrl+R |
+| Switch between 2560-wide and full rendering at high quality (window wider than 2900 pixels) | Cmd+R | Ctrl+R |
 | Speed test | Cmd+T | Ctrl+T |
 | Quit | Cmd+Q | Alt+F4 |
 
