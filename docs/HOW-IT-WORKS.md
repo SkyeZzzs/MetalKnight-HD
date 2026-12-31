@@ -21,7 +21,32 @@ At fixed addresses the interpreter calls functions of this project instead of (o
 | `snd.c` | sound effects, music (Ogg Vorbis or WAV), sound of the films |
 | `os.c` | the differences between macOS, Windows and Linux |
 
-The game works in steps of about 16 ms. The battlefield is drawn once per screen refresh, and moving things are placed between their last two positions, so the movement is smooth at any refresh rate.
+The game works in steps of about 16 ms. The renderer interpolates between the last two positions of each moving unit. The display refresh rate, frame rate and simulation rate can differ.
+
+## Mouse and display scaling
+
+SDL reports a pointer location in window coordinates. On a high-resolution screen one window unit may cover several physical pixels. For motion, press and release, the player reads the current window and drawable dimensions together and scales each axis separately. This also covers a click that arrives just after a resize, before the new frame is drawn.
+
+The first corner is stored as a fraction of the drawable width and height. The cursor and box use the same pixel rounding. While the button is held, wheel zoom pauses and the map can scroll behind the box. On release, the game projects both corners through the same camera and applies the original unit selection rules. An interrupted drag is discarded on focus loss.
+
+The 1.4.0 checks below used a 1280 × 720 logical window and an SDL press at (239, 193). The scale changes were simulated on one Mac. Each result was read from the rendered frames. The last column gives the number of selected mechs after forward and reverse drags.
+
+| Simulated scale | Drawable pixels | Arrow tip and first corner | Selected |
+| --- | --- | --- | --- |
+| 100% | 1280 × 720 | (239, 193) | 2 / 2 |
+| 125% | 1600 × 900 | (299, 241) | 2 / 2 |
+| 150% | 1920 × 1080 | (359, 290) | 2 / 2 |
+| 175% | 2240 × 1260 | (418, 338) | 2 / 2 |
+| 200% | 2560 × 1440 | (478, 386) | 2 / 2 |
+| 225% | 2880 × 1620 | (538, 434) | 2 / 2 |
+| 250% | 3200 × 1800 | (598, 483) | 2 / 2 |
+| 300% | 3840 × 2160 | (717, 579) | 2 / 2 |
+
+![Press, drag and release on the same battlefield](screenshots/drag.webp)
+
+During a simulated monitor change with the button held, the first corner followed the same relative point from 150% to 200%, 125% and 100%. The same pair of mechs was selected on release. The four additional tests with different horizontal and vertical ratios used 1920 × 900, 2240 × 1440, 2560 × 1260 and 1600 × 1080 drawables.
+
+The [regression test](../tests/drag.txt) uses the current display scale. To check a physical multi-monitor setup, repeat it on each display. Also move the window between displays and check the first click after each move. Use **Cmd+I** on macOS or **Ctrl+I** on Windows to read the actual window dimensions, display refresh rate and frame rate.
 
 ## Language selection
 

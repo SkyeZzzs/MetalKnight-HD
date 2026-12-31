@@ -81,8 +81,9 @@ Drag from the arrow tip to select a group. The game adjusts to the current displ
 
 ### Compatibility checks
 
-- **Mac** · Tested both languages through the first mission on Apple silicon (macOS 27.3), including loading an English save in Chinese.
-- **Windows** · The complete installer targets 64-bit Windows 7 SP1, 10 and 11. Native desktop editions of Windows remain untested.
+- **Mac** · On macOS 15.8.3, Intel and Apple silicon Macs passed installation, both language versions of the first mission, voice selection and drag selection. An Apple silicon Mac on macOS 27.3 also loaded saves across languages in both directions.
+- **Windows** · Windows Server 2022 and 2025 passed installation, upgrade, both languages, voice selection, drag selection and uninstall checks. The upgrade and default uninstall preserved saved games. The Complete installer and game also passed in Wine’s Windows 7 SP1, 10 and 11 profiles, including paths with Chinese characters and spaces. The three retail Windows desktop editions have not been tested directly.
+- **Mouse** · The arrow tip and the first corner of the box matched at [eight simulated display scales from 100% to 300%](docs/HOW-IT-WORKS.md#mouse-and-display-scaling). The display changes were simulated on one Mac. A physical dual-monitor setup is still untested.
 
 [Controls](docs/GUIDE.md#keyboard-shortcuts) · [Troubleshooting](docs/GUIDE.md#if-something-does-not-work) · [Build and test](docs/BUILDING.md) · [How it works](docs/HOW-IT-WORKS.md) · [Changelog](CHANGELOG.md)
 
@@ -96,7 +97,7 @@ The player code uses the [MIT license](LICENSE), with [separate terms for third-
 
 在 **macOS 和 Windows** 上用**简体中文或英文**重玩 1998 年的即时战略游戏《铁甲风暴：黑色战线》。选择三大阵营之一，从 49 个部件中挑选底盘、机身和武器，再拉近视角，看自己组装的机甲走上战场。目前支持单机模式。
 
-> **敌我双方所有机甲的默认移动速度均比原版降低 50%。** 地面机甲和飞行机甲走完相同距离所需的时间是原来的两倍。**单次命中的伤害不变，仍按[原版伤害公式](docs/GUIDE.zh-CN.md#伤害系统)计算。** 装填时间、炮弹飞行速度和任务计时也保持原样。
+> **敌我双方机甲的默认移动速度均比原版降低 50%。** 地面和飞行机甲移动相同距离所需的时间都是原来的两倍。**单次命中的伤害不变，仍按[原版伤害公式](docs/GUIDE.zh-CN.md#伤害系统)计算。** 装填时间、炮弹飞行速度和任务计时也保持原样。
 
 ![八种三维机甲组合，展示轮式、履带式和多足底盘](docs/machines.png)
 
@@ -171,8 +172,9 @@ Mac 打开 DMG 并拖入应用程序，Windows 运行安装程序或完整解压
 
 ### 兼容性验证
 
-- **Mac**　已在 M 系列（macOS 27.3）用两种语言进入第一关，并在中文模式读取英文模式下的存档。
-- **Windows**　安装程序面向 64 位 Windows 7 SP1、10、11，尚未在这三个桌面系统上分别实测。
+- **Mac**　Intel Mac 和 M 系列 Mac 均在 macOS 15.8.3 上通过安装、中英文第一关、配音和框选测试。另在 macOS 27.3 的 M 系列 Mac 上验证了中英文存档双向互读。
+- **Windows**　在 Windows Server 2022 和 2025 上通过安装、覆盖升级、中英文启动、语音切换、框选和卸载测试。升级和默认卸载均保留了测试存档。完整包安装程序和游戏也通过了 Wine 的 Windows 7 SP1、10、11 兼容配置测试，覆盖了含中文和空格的路径。尚未在这三个原生桌面系统上逐一实测。
+- **鼠标**　在 [100% 到 300% 的八档模拟缩放](docs/HOW-IT-WORKS.md#mouse-and-display-scaling)下，箭头尖端与框选起点均对齐。跨屏切换在一台 Mac 上模拟，尚未测试真实双屏。
 
 [快捷键](docs/GUIDE.zh-CN.md#快捷键) · [常见问题](docs/GUIDE.zh-CN.md#遇到问题时) · [编译与测试](docs/BUILDING.md) · [运行原理](docs/HOW-IT-WORKS.md) · [更新记录](CHANGELOG.md)
 
