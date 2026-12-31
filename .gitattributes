@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.bmp binary
+*.ico binary
+*.icns binary
+/assets/** binary
+/third_party/** linguist-vendored

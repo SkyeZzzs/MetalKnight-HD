@@ -1,0 +1,47 @@
+# 编译产物、安装包与本地工具缓存
+/build/
+/release/
+/DarkFront-HD-*
+*.o
+*.dmg
+*.zip
+*.7z
+*.rar
+__pycache__/
+*.py[cod]
+.venv/
+
+# 原版游戏、导入数据及本地存档
+/game/
+/films/
+/music/
+/sav/
+/textinit/
+/unpack.tmp/
+/settings.txt
+*.log
+/log*.txt
+*.[Ee][Xx][Ee]
+*.[Dd][Ll][Ll]
+*.[Aa][Vv][Ii]
+*.[Bb][Tt][Ll]
+*.[Mm][Aa][Pp]
+*.[Ll][Ii][Bb]
+*.[Ii][Ss][Oo]
+*.[Ii][Mm][Gg]
+*.[Bb][Ii][Nn]
+*.[Cc][Uu][Ee]
+*.[Oo][Gg][Gg]
+*.[Ww][Aa][Vv]
+pictures.dat
+*.pak
+*.ppm
+
+# 系统文件和本地配置
+.DS_Store
+._*
+Thumbs.db
+.env
+.env.*
+*.p12
+*.p8

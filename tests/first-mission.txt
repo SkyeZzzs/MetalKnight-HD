@@ -1,0 +1,8 @@
+2500 gclick 320 240
+3000 gclick 320 140
+1500 shot menu
+2500 gclick 320 140
+7100 gclick 268 245
+3500 gmove 400 300
+4000 shot battle
+100 end
