@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 – 1 January 2027
+
+Choose Simplified Chinese or English before the intro. Restart to switch languages and resume the same saved game.
+
+- The language selection applies to the import assistant, animated menus, campaign maps, mission briefings, unit and research panels, battle reports and endings.
+- English adds 28 battle recordings and two voiced roles in the Firehawk ending. Five synthetic voices play offline. The Chinese edition retains the Mandarin recordings. Both languages have timed dialogue subtitles. [Transcript and translation](docs/VOICE.md)
+- The Complete packages omit the old studio film and use new title cards. The standalone player requires the four story films.
+- Windows Setup has English and Simplified Chinese instructions, distinct Complete and player-only packages, and a file list for uninstalling the bundled data.
+
+启动后可选择简体中文或英文，界面、任务和语音同步切换。中文保留原声，英文新增 28 条战场语音和两名结局角色的配音。两种语言共用存档。完整版已移除原厂标短片并重制题卡，独立运行器只需四段剧情影片。
+
 ## 1.3.0 – 31 December 2026
 
 First release. Choose a Complete ZIP for a ready-to-play installation or a standalone player to import your own copy.

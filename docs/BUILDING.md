@@ -20,7 +20,7 @@ The Apple chip version needs a signature before it can run. On a Mac: `codesign 
 The disk images are made on a Mac by `packaging/macos/make-dmg.sh`:
 
 ```
-packaging/macos/make-dmg.sh "build/macos-arm64/DarkFront HD.app" DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg
+packaging/macos/make-dmg.sh "build/macos-arm64/DarkFront HD.app" DarkFront-HD-1.4.0-macOS-Apple-Silicon.dmg
 ```
 
 ## Windows
@@ -32,7 +32,9 @@ makensis -DVERSION=$(cat VERSION) packaging/windows/setup.nsi    # the setup pro
 packaging/windows/make-zip.sh                                    # the portable version
 ```
 
-Needs mingw-w64 (`x86_64-w64-mingw32-gcc`, the version that uses `msvcrt.dll`, so that Windows 7 works without extra files) and NSIS 3.
+Use mingw-w64 and NSIS 3. The Windows build selects the system `msvcrt.dll` and checks for unexpected runtime DLLs. It targets Windows 7 SP1 and later on x64.
+
+For a local Complete build, set `COMPLETE_DATA` to the absolute path of a prepared folder containing `game/`, `music/`, the four story MPEG files in `films/`, `hd.pak` and `hd2.pak`. Run the Windows build again, then pass `-DCOMPLETE` to the NSIS command above. This generates the install and uninstall lists from the same folder. Keep local game data outside the source tree. For macOS, copy the same files to the app's `Contents/Resources` before signing.
 
 ## Linux
 
@@ -65,4 +67,4 @@ On Linux, build the player, then run it once to import your own game and prepare
 tests/run.sh tests/first-mission.txt /path/to/prepared-data
 ```
 
-Check `build/shots/menu.png` and `build/shots/battle.png` for the campaign menu and the first mission. Keep the prepared data, logs and saves out of Git.
+Test with both `MKLANG=en` and `MKLANG=zh`. Check `build/shots/menu.png`, `brief.png`, `battle.png` and `squad.png` for the faction selector, briefing, first battle and selection panel. The log shows how many [English voice buffers](HOW-IT-WORKS.md#tests) matched. Keep the prepared data, logs and saves out of Git.

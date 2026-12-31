@@ -5,12 +5,19 @@
 #include "dx.h"
 #include "gfx.h"
 #include "pak.h"
+#include "setup.h"
 #define STB_IMAGE_IMPLEMENTATION
 #define STBI_ONLY_PNG
 #define STBI_ONLY_JPEG
 #define STBI_NO_STDIO
 #define STBI_NO_HDR
 #define STBI_NO_LINEAR
+#ifdef _WIN32
+// 解码只在渲染主线程或高清制作线程启动前执行，不用每线程的翻转选项与错误字符串。
+// 避免 MinGW 为未调用的图像选项引入 libwinpthread-1.dll。
+#define STBI_NO_THREAD_LOCALS
+#define STBI_NO_FAILURE_STRINGS
+#endif
 #include "../third_party/stb/stb_image.h"
 #define X(r, n, a) r(*gl##n) a;
 GL_FUNCS(X)
@@ -399,6 +406,31 @@ static void tex_load(Tex *t, int id, int pal) {
     int w, h, rle;
     char n[64];
     int base = id % 10000000, col = id / 10000000;
+    u32 rl;
+    u8 *rb = res_ptr(id, &rl);
+    if (rb && rl >= 4) {
+        t->w = *(u16 *)rb;
+        t->h = *(u16 *)(rb + 2);
+    }
+    if (labels_card(base, game_english)) {
+        // 署名和任务结果是透明叠图，其余题卡铺满原始的 640×480 画面。
+        if (t->w < 1 || t->h < 1 || t->w > 640 || t->h > 480)
+            return;
+        t->key = t->w < 640;
+        t->k = 3;
+        t->aw = t->w * 3;
+        t->ah = t->h * 3;
+        t->hd = 1;
+        u8 *pixels = calloc(t->aw * t->ah, 4);
+        if (!pixels)
+            die("out of memory drawing title card");
+        labels_draw(base, pixels, t->aw, t->ah, t->k, 0);
+        t->id = tex_make(t->aw, t->ah, pixels, 1, 1);
+        t->bytes = t->aw * t->ah * 16 / 3;
+        tex_bytes += t->bytes;
+        free(pixels);
+        return;
+    }
     long len;
     u8 *z = NULL;
     snprintf(n, 64, "s/%d_%d", base, col);
@@ -406,12 +438,6 @@ static void tex_load(Tex *t, int id, int pal) {
     if (!z) {
         snprintf(n, 64, "s/%d", base);
         z = pak_get(n, &len);
-    }
-    u32 rl;
-    u8 *rb = res_ptr(id, &rl);
-    if (rb) {
-        t->w = *(u16 *)rb;
-        t->h = *(u16 *)(rb + 2);
     }
     if (z) {
         float *m = (float *)z;
@@ -445,6 +471,7 @@ static void tex_load(Tex *t, int id, int pal) {
             t->hd = 1;
             t->aw = W;
             t->ah = H;
+            labels_draw(base, j, W, H, t->k, t->oy);
             t->id = tex_make(W, H, j, 1, 1);
             t->bytes = W * H * 16 / 3;
             tex_bytes += t->bytes;
@@ -464,6 +491,7 @@ static void tex_load(Tex *t, int id, int pal) {
     t->k = 1;
     t->aw = w;
     t->ah = h;
+    labels_draw(base, d, w, h, 1, 0);
     t->id = tex_make(w, h, d, 1, 1);
     t->bytes = w * h * 16 / 3;
     tex_bytes += t->bytes;
@@ -1171,7 +1199,7 @@ static void font_load(void) {
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    free(d);
+    labels_font(d, w);
 }
 static int f_index(u32 ch) {
     int a = ch & 255, b = ch >> 8 & 255;
@@ -1183,6 +1211,135 @@ static int f_index(u32 ch) {
         return 95 + (a - 0xa1) * 94 + b - 0xa1;
     if (a >= 0xb0 && a <= 0xf7)
         return 95 + 9 * 94 + (a - 0xb0) * 94 + b - 0xa1;
+    return -1;
+}
+// 中英文共用游戏逻辑和存档。只在一段文字即将绘制时查表，原程序照常排版、裁切和计算鼠标位置。
+static struct {
+    const char *key, *text;
+} words[1024];
+static int word_count, mk_trace, drawn, original_n, advisers;
+static const char *translated;
+static void read_words(void) {
+    long len;
+    const char *p = (const char *)pak_get("en/text", &len);
+    if (!p)
+        return;
+    const char *end = p + len;
+    for (word_count = 0; p < end && word_count < 1024; word_count++) {
+        const char *q = memchr(p, 0, end - p);
+        if (!q)
+            break;
+        const char *e = memchr(q + 1, 0, end - (q + 1));
+        if (!e)
+            break;
+        words[word_count].key = p;
+        words[word_count].text = q + 1;
+        p = e + 1;
+    }
+    h_log("English text: %d entries\n", word_count);
+}
+static const char *lookup(const char *s) {
+    int lo = 0, hi = word_count;
+    while (lo < hi) {
+        int m = (lo + hi) / 2;
+        int diff = strcmp(s, words[m].key);
+        if (!diff)
+            return words[m].text;
+        if (diff < 0)
+            hi = m;
+        else
+            lo = m + 1;
+    }
+    return NULL;
+}
+static const char *translate(const char *s) {
+    char key[1024];
+    static char result[1024];
+    int k = 0, han = 0;
+    for (; *s; s++) {
+        if ((u8)*s <= 32)
+            continue;
+        if (k >= (int)sizeof key - 1)
+            return NULL;
+        key[k++] = *s;
+        han |= (u8)*s >= 0xa1;
+    }
+    if (!han)
+        return NULL;
+    key[k] = 0;
+    original_n = k;
+    const char *t = lookup(key);
+    if (t)
+        return t;
+    // 费用、射速、倒计时等包含本局数值，不能将它们固定在翻译表内。
+    int r = 0;
+    for (int i = 0; i < k;) {
+        if ((u8)key[i] < 127) {
+            if (r + 1 >= (int)sizeof result)
+                return NULL;
+            result[r++] = key[i++];
+            continue;
+        }
+        // 从长到短匹配，保留“装备:火神 II”中的级别后缀，区分“虎”和“虎…”等名称。
+        int j = k;
+        t = NULL;
+        for (; j > i; j--) {
+            char next = key[j];
+            key[j] = 0;
+            t = lookup(key + i);
+            key[j] = next;
+            if (t)
+                break;
+        }
+        if (!t || r + strlen(t) + 3 >= sizeof result)
+            return NULL;
+        if (r && result[r-1] != ' ')
+            result[r++] = ' ';
+        strcpy(result + r, t);
+        r += (int)strlen(t);
+        if (j < k && key[j] != ':')
+            result[r++] = ' ';
+        i = j;
+    }
+    result[r] = 0;
+    return result;
+}
+// 原程序偶尔用系统对话框而非游戏字体显示错误。SDL 需要 UTF-8。
+const char *game_message(const char *s) {
+    const char *en = game_english ? translate(s) : NULL;
+    if (en)
+        return en;
+    static char buf[1536];
+    long len;
+    const u16 *map = (const u16 *)pak_get("x/unicode", &len);
+    size_t n = 0;
+    while (*s && n + 4 <= sizeof buf) {
+        int a = (u8)*s++;
+        if (a < 128) {
+            buf[n++] = (char)a;
+            continue;
+        }
+        int j = *s ? f_index(a | (u8)*s++ << 8) : -1;
+        int ch = map && j >= 0 && j < len / 2 && map[j] ? map[j] : 0xfffd;
+        if (ch < 0x800)
+            buf[n++] = (char)(0xc0 | ch >> 6);
+        else {
+            buf[n++] = (char)(0xe0 | ch >> 12);
+            buf[n++] = (char)(0x80 | ((ch >> 6) & 63));
+        }
+        buf[n++] = (char)(0x80 | (ch & 63));
+    }
+    buf[n] = 0;
+    return buf;
+}
+static int h_string(void) {
+    const char *s = S(ARG(0));
+    translated = translate(s);
+    advisers = R32(R[ESP]) == 0x4203dd;
+    drawn = 0;
+    if (mk_trace)
+        h_log("string %x f=%d x=%d y=%d [%s]: %s\n", R32(R[ESP]), R32(R[ECX] + 28), ARG(1), ARG(2),
+              translated ? translated : "-", s);
     return -1;
 }
 static int h_char(void) {
@@ -1273,11 +1430,69 @@ static void quad_clip(u32 dst, GLuint t, const float *q, u32 clip, u32 col, int 
            bl);
 }
 void list_add(const Item *i);
+// 用同一张高清字库按字宽绘制译文。标题居中，任务正文沿用原来的提示框。
+static void english_text(u32 dst, u32 clip, float x, float y, float h, u32 fg) {
+    int mission = strchr(translated, '\n') != NULL;
+    float z = mission ? 13 : h, width = original_n * h * .55f + 5;
+    if (in_battle && y >= 225 && y <= 230 && x >= view_w - 160 && x < view_w - 150)
+        width = 144;
+    else if (advisers)
+        width = 575;
+    else if (mission)
+        width = 195;
+    else if (width < 48)
+        width = 48;
+    int row = 0;
+    for (const char *s = translated; *s; row++) {
+        const char *e = s;
+        float em = 0;
+        while (*e && *e != '\n') {
+            if (*e >= 32 && *e < 127)
+                em += f_adv[*e - 32];
+            e++;
+        }
+        float sx = em * z > width ? width / em : z;
+        float px = x, py = y + row * 16.f;
+        u32 color = fg;
+        if (advisers || (mission && !row))
+            px += (width - em * sx) * .5f;
+        if (mission)
+            color = row ? RGBA(222, 228, 230, 255) : RGBA(255, 208, 89, 255);
+        if (!mission && !advisers && !in_battle && tx_font == 16)
+            px += (original_n * h * .5f - em * sx) * .5f;
+        for (; s < e; s++) {
+            int i = *s - 32;
+            if (i < 0 || i >= 95)
+                continue;
+            if (i) {
+                float pad = (float)f_pad / f_em, u = (float)(i % f_cols) / f_cols, v = (float)(i / f_cols) / f_rows;
+                float q[] = {px - sx * pad, py - z * pad, sx * (1 + 2 * pad), z * (1 + 2 * pad),
+                             u, v, u + 1.f / f_cols, v + 1.f / f_rows};
+                if (CAP(dst)) {
+                    Item item = { .kind = 4, .col = color };
+                    memcpy(item.q, q, sizeof q);
+                    list_add(&item);
+                } else {
+                    quad_clip(dst, font_tex, q, clip, color, BL_SDF);
+                }
+            }
+            px += f_adv[i] * sx;
+        }
+        if (*s)
+            s++;
+    }
+}
 static int h_glyph(void) {
     u32 g = R[ECX], dst = ARG(0), clip = ARG(3);
     int x = ARG(1), y = ARG(2);
     u32 fg = pc(R8(g + 12)), bg = pc(R8(g + 16));
     int fl = R8(g + 24);
+    if (translated && font_tex) {
+        if (!drawn)
+            english_text(dst, clip, x, y, R32(g + 8), fg);
+        drawn = 1;
+        return CAP(dst) ? 4 : -1;
+    }
     float q[8];
     int ok = glyph_quad(g, tx_ch, x, y, q);
     if (CAP(dst)) {
@@ -1442,6 +1657,11 @@ static int h_pal(void) {
     return -1;
 }
 void gfx_hooks(void) {
+    mk_trace = getenv("MKTRACE") != NULL;
+    if (game_english) {
+        read_words();
+        cpu_hook(0x479740, h_string);
+    }
     cpu_hook(0x483bb0, h_pal);
     cpu_hook(0x488b80, h_cursor);
     cpu_hook(0x488f60, h_cursor_copy);

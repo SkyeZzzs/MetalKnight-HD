@@ -1,6 +1,6 @@
 # DarkFront HD
 
-An HD player for **Metal Knight: Dark Front** (铁甲风暴：黑色战线, Object Software, 1998), the Chinese real-time strategy game in which you design your own war machines. It runs on today's Macs and Windows PCs.
+Play **Metal Knight: Dark Front** (1998) on macOS or Windows. Build your own machines, lead one of three armies, and follow the campaign in English or Simplified Chinese.
 
 [简体中文说明](GUIDE.zh-CN.md) · [Project home](../README.md) · [Import screen](screenshots/first-run.webp)
 
@@ -12,66 +12,73 @@ An HD player for **Metal Knight: Dark Front** (铁甲风暴：黑色战线, Obje
 
 ## What this version changes
 
-The original `mk.exe` runs unmodified inside a small x86 interpreter. No Windows 95, DOSBox or virtual machine is needed. While it runs, these parts are replaced:
+The original `mk.exe` runs in the built-in x86 interpreter. The HD player handles graphics, audio, controls and language selection.
 
-| | Original game (1998) | DarkFront HD 1.3.0 |
+| | Original game (1998) | DarkFront HD 1.4.0 |
 | --- | --- | --- |
 | **Speed of all machines** | 100 % | **50 %**, yours and the enemy's. Every way takes exactly twice as long. You can set 1 to 100 %, see [Settings](#settings) |
 | Machines | small flat pictures | 49 new 3D parts, drawn live: walking legs, wheels, tracks, light and shadows |
 | Movement on the screen | in steps | smooth, at the refresh rate of your screen (60, 75 or more pictures a second) |
 | Visible battlefield | 480 × 448 map pixels (at the preset 640 × 480) | 766 × 480 on a 16:9 screen, 60 % wider; the mouse wheel zooms from 958 × 600 to 320 × 200 |
-| Ground, buildings, effects, menus | drawn for 640 × 480 | enlarged four times on your computer, with fine ground detail |
+| Ground, buildings, effects, menus | Drawn for 640 × 480 | HD artwork with detailed terrain |
+| Text and speech | Simplified Chinese and Mandarin | Choose English or Simplified Chinese at launch. Text and voices switch together |
 | Text | small pixel letters | sharp at any size |
-| Between menu and battle | 5 seconds of waiting | no waiting |
-| Computer | Windows 95/98, disc in the drive | Mac (Apple chip or Intel), Windows 7 to 11; the disc is only needed once |
-| Network game | yes | does not work |
+| Menu to battle | 5-second delay | Immediate transition |
+| Computer | Windows 95/98 with the disc inserted | Mac or Windows x64 with OpenGL 3.3. Complete packages work offline |
+| Network game | Supported | Single-player only |
 
-**Not changed:** damage, armour, reload times, range, prices, building and research, missions and their time limits, computer opponents, films, sounds, music and the format of saved games.
+The two languages share the same save files, maps, weapons, damage values, prices, research, AI and mission timers. The Chinese edition keeps the original voices. English uses five synthetic voices for battle reports, orders and the spoken exchange in the Firehawk ending. The music and other sound effects are shared.
 
 ## Download
 
-For the **complete edition**, follow the [download and installation steps](../README.md#download). Extract the ZIP and open the DMG or Windows setup program inside. After installation you can skip to [Mouse](#mouse).
+For the **Complete edition**, [download the ZIP for your computer](../README.md#download). Extract the ZIP before opening the DMG or Windows installer. The package includes the game, films and HD graphics.
 
-For the **standalone player**, choose one of these four smaller files on the [Releases](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.3.0) page.
+For the **standalone player**, choose one of these four smaller files on the [Releases](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.4.0) page.
 
 | Computer | File |
 | --- | --- |
-| Mac with Apple chip (M1 or newer), macOS 11 or newer | `DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg` |
-| Mac with Intel processor, macOS 10.13 or newer | `DarkFront-HD-1.3.0-macOS-Intel.dmg` |
-| Windows 7 SP1, 8.1, 10 or 11 (x64) | `DarkFront-HD-1.3.0-Windows-Setup.exe` |
-| Windows, without installing | `DarkFront-HD-1.3.0-Windows-Portable.zip` |
+| Mac with Apple chip (M1 or newer), macOS 11 or newer | `DarkFront-HD-1.4.0-macOS-Apple-Silicon.dmg` |
+| Mac with Intel processor, macOS 10.13 or newer | `DarkFront-HD-1.4.0-macOS-Intel.dmg` |
+| Windows 7 SP1, 8.1, 10 or 11 (x64) | `DarkFront-HD-1.4.0-Windows-Setup.exe` |
+| Windows, without installing | `DarkFront-HD-1.4.0-Windows-Portable.zip` |
 
-Every download also contains the manual, `Manual.html`: installation, first start, all keys, settings and help, in English and Chinese.
+Every package includes a bilingual `Manual.html` with installation steps, controls, settings and troubleshooting.
 
-You need a graphics card with OpenGL 3.3 and about 1.5 GB of free disk space during the first start (about 0.5 GB afterwards).
+You need OpenGL 3.3 graphics support. Allow 2 GB of free space for the complete download, extraction and installation. The standalone player needs about 1.5 GB to prepare HD graphics.
 
 ### Mac
 
-1. If you downloaded a Complete ZIP, extract it first. Open the `.dmg` and drag **DarkFront HD** to **Applications**.
-2. Open it. If macOS says that it cannot check the app, that is because this build is not notarized by Apple. Allow it once: **System Settings → Privacy & Security → Open Anyway** (on macOS 14 and older you can also hold Control, click the app and choose **Open**).
+1. Extract the Complete ZIP. Open the DMG for your processor. Drag **DarkFront HD** into **Applications**, wait for the copy to finish, then eject the disk image.
+2. Launch **DarkFront HD** from **Applications**. The app is ad hoc signed and has no notarization. If macOS blocks it, check the source and SHA-256 checksum before reviewing the options under **System Settings → Privacy & Security**.
 
 ### Windows
 
-1. Extract the ZIP if applicable. Run the setup program, or open `DarkFrontHD.exe` in the portable edition.
-2. The installer is unsigned. If Windows displays a warning, verify the source and SHA-256 checksum before proceeding.
+1. Choose **Extract All** for the Complete ZIP. Run `DarkFront HD Windows Setup.exe`, choose the installer language, and finish setup. For the standalone portable ZIP, extract every file and launch `DarkFrontHD.exe`.
+2. Setup is unsigned. Verify the source and SHA-256 checksum before proceeding. Launch **DarkFront HD** from the desktop or Start menu.
 
-Windows 7 needs Service Pack 1 and a graphics driver with OpenGL 3.3. Intel HD 2000/3000 graphics do not have it.
+Windows 7 requires Service Pack 1 and a 64-bit system. Install a display driver that supports OpenGL 3.3.
 
 ## First start
 
-Complete packages start directly. Only the standalone player needs this import step. Choose a source or drop it onto the window.
+**Choose your language.** Click **English** or press **2** for English text and voices. Choose **简体中文** or press **1** for the Chinese interface and original Mandarin voices. You can also move the highlight with the arrow keys or Tab and confirm with Enter. Esc quits.
+
+The choice appears every time you launch the game. The previous language is highlighted. Restart to switch languages, then load the same save. Gameplay and voices work offline.
+
+**Complete edition.** After choosing a language, you can watch the intro or press Esc to skip it. Select **New Game**, a faction and a difficulty. Hover over a highlighted region to read the briefing, then click it to begin. Press Esc in battle to save a game or read the current objective.
+
+**Standalone player.** If a file picker appears, choose your copy of the game or drag one of these sources into the window.
 
 - the installed game folder, the one with `mk.exe`
 - a folder with disc or hard disk images (`.iso`, `.img`, `.bin` + `.cue`)
 - an archive (`.zip`, `.rar`, `.7z`) or a self-extracting `.exe`
 
-Only the Chinese version of *Dark Front* works (`mk.exe` with 887,296 bytes).
+The standalone player uses the original Chinese *Dark Front* executable (`mk.exe`, 887,296 bytes) for both languages. The English translation and recordings come with the player.
 
-The game reads five films from its disc and does not start without them: `A0.AVI`, `B0.AVI`, `C0.AVI`, `GEN0.AVI` and `OVERMAX0.AVI`. If they are not in the place you chose, the program asks for the disc next (the disc itself, an image, or a folder with its contents).
+The player needs four story films from the disc. They are `A0.AVI`, `B0.AVI`, `C0.AVI` and `GEN0.AVI`. If some are missing, select the disc, its image, or a folder containing the disc files when prompted.
 
-Then the program makes the HD pictures. This takes one to a few minutes on a current computer and longer on an old one. **Play now** skips the rest; it continues at the next start.
+The player prepares the HD graphics locally. This can take several minutes. Choose **Play now** to start with the available graphics and finish processing at the next launch.
 
-The music is optional: `Track02.ogg` to `Track12.ogg` (or `.wav`), or the sound tracks of a `.bin` + `.cue` image. To add it later, drop the folder with the music on the program icon.
+For music, the player reads `Track02.ogg` through `Track12.ogg`, WAV equivalents, or audio tracks from a BIN/CUE disc image. Drop a music folder onto the app icon to add it later.
 
 ## Mouse
 
@@ -216,7 +223,7 @@ All numbers were measured in the running game. More details and the tables of al
 - With half speed, workers also walk slower, so money comes in more slowly. Missions with a time limit keep their original time.
 - The machine designer shows the original speed squares, so you can still compare designs.
 - The options menu of the game works as before (volume, game speed, scroll speed). Only its display mode has no effect: DarkFront HD always uses the resolution of your screen.
-- The game is in Chinese only.
+- The original soundtrack and sound effects remain available in both languages. Voices follow your choice on the opening screen. The spoken ending has timed subtitles in both languages.
 
 ## If something does not work
 
@@ -238,7 +245,7 @@ The code in this repository is under the [MIT licence](../LICENSE), except the p
 
 ## Disclaimer
 
-**Unofficial fan project.** DarkFront HD is not made, supported or approved by Object Software (目标软件), its successors or any publisher of the game. *Metal Knight*, *Dark Front*, 铁甲风暴, 黑色战线 and everything in the game belong to their owners. The names are used here only to say which game this program works with. The 3D models were newly made for this project after the look of the machines in the game; the rights to the original designs stay with their owners.
+**Unofficial fan project.** The game, its names, original designs and media belong to their respective owners. The project uses the names to identify the game. The HD models were built for this player using the original designs as a reference.
 
 **Game files.** The screenshots illustrate gameplay with a local copy. The source tree and the four standalone player packages exclude the original game files. The three Complete ZIPs include the data needed to play. Please keep game files and download links out of issues.
 

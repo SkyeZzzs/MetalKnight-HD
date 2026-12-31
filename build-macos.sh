@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 V=$(cat VERSION)
 : "${SDL2_FRAMEWORK:?请设置 SDL2_FRAMEWORK = 放着 SDL2.framework 的目录}"
 ZIG=${ZIG:-zig}
-SRC="cpu win32 dx fs resmap patch rules fast os pak gfx snd film host_sdl scene mech portrait setup import hdmake relabel img up"
+SRC="cpu win32 dx fs resmap patch rules fast os pak gfx snd film host_sdl scene mech portrait setup import hdmake relabel labels img up"
 mkdir -p build/fw/SDL2.framework  # 有的下载包里缺少框架的符号链接，链接时用这份副本
 cp "$SDL2_FRAMEWORK/SDL2.framework/Versions/A/SDL2" build/fw/SDL2.framework/SDL2
 one() {

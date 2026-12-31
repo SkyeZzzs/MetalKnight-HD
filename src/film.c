@@ -2,6 +2,8 @@
 #include "film.h"
 #include "sys.h"
 #include "os.h"
+#include "pak.h"
+#include "setup.h"
 #include "../third_party/indeo4/iv4.h"
 #define PL_MPEG_IMPLEMENTATION
 #include "../third_party/pl_mpeg/pl_mpeg.h"
@@ -121,6 +123,58 @@ static int avi_sound(Film *f, float (*out)[2], int max) {
     }
     return n;
 }
+// ---------- 英语版影片 ----------
+static void film_language(Film *f, const char *path) {
+    const char *base = strrchr(path, '/');
+    base = base ? base + 1 : path;
+    f->intro = !strncmp(base, "gen0.", 5);
+    f->firehawk = !strncmp(base, "a0.", 3);
+    if (!game_english || !f->firehawk || f->rate < 8000 || f->rate > 96000)
+        return;
+    for (int i = 0; i < 2; i++) {
+        long n;
+        const u8 *p = pak_get(i ? "en/white.wav" : "en/ultimatum.wav", &n);
+        if (!p || n <= 44 || n > 44100 * 16 || memcmp(p, "RIFF", 4) || memcmp(p + 8, "WAVEfmt ", 8) ||
+            le32(p + 20) != 0x10001 || le32(p + 24) != 44100 || p[34] != 16 ||
+            memcmp(p + 36, "data", 4) || le32(p + 40) != (u32)n - 44)
+            return;  // 文件缺失时仍可播放原声和英文字幕
+        f->dialogue[i] = p + 44;
+        f->frames[i] = (n - 44) / 2;
+    }
+    f->bed = calloc(10 * f->rate, sizeof *f->bed);
+}
+
+// 配乐和对白在原片中已经混在一起。保留前一段相同的伴奏，按音频采样时间交叉淡化。
+static void dub(Film *f, float (*out)[2], int n) {
+    const int rate = f->rate;
+    for (int i = 0; i < n; i++, f->samples++) {
+        int k = f->samples - 66 * rate;
+        if ((unsigned)k < (unsigned)(10 * rate)) {
+            f->bed[k][0] = out[i][0];
+            f->bed[k][1] = out[i][1];
+        }
+        if (f->samples < 80 * rate || f->samples >= 96 * rate)
+            continue;
+        double t = (double)f->samples / rate;
+        int j = t >= 88;
+        double in = j ? (t - 88.93) / .20 : (t - 80.55) / .19;
+        double end = j ? (95.16 - t) / .12 : (85.86 - t) / .25;
+        if (in <= 0 || end <= 0)
+            continue;
+        float blend = in < 1 ? (float)in : end < 1 ? (float)end : 1;
+        int back = k - (int)((j + 1) * 11.0012 * rate + .5);
+        int a = (int)((t - (j ? 88.90 : 80.48)) * 44100 + .5);
+        float v = 0;
+        if ((unsigned)a < (unsigned)f->frames[j]) {
+            const u8 *p = f->dialogue[j] + 2 * a;
+            v = (int16_t)(p[0] | p[1] << 8) / 32768.f;
+        }
+        for (int c = 0; c < 2; c++) {
+            float s = f->bed[back][c] * .68f + v;
+            out[i][c] += blend * (s - out[i][c]);
+        }
+    }
+}
 // ---------- 对外 ----------
 Film *film_open(const char *path) {
     Film *f = calloc(1, sizeof *f);
@@ -139,6 +193,7 @@ Film *film_open(const char *path) {
         f->rate = plm_get_samplerate(m);
         f->fps = plm_get_framerate(m);
         f->len = plm_get_duration(m);
+        film_language(f, path);
         return f;
     }
     f->d = os_map(path, &f->n);
@@ -146,6 +201,7 @@ Film *film_open(const char *path) {
         film_close(f);
         return NULL;
     }
+    film_language(f, path);
     return f;
 }
 int film_picture(Film *f, double t, u8 *rgba) {
@@ -163,7 +219,7 @@ int film_picture(Film *f, double t, u8 *rgba) {
             rgba[4 * i + 3] = 255;
     return show ? 1 : g ? 0 : -1;
 }
-int film_sound(Film *f, float (*out)[2], int max) {
+static int film_audio(Film *f, float (*out)[2], int max) {
     if (!f->mpg)
         return f->rate ? avi_sound(f, out, max) : 0;
     if (max < PLM_AUDIO_SAMPLES_PER_FRAME)
@@ -174,6 +230,12 @@ int film_sound(Film *f, float (*out)[2], int max) {
     memcpy(out, s->interleaved, s->count * 8);
     return s->count;
 }
+int film_sound(Film *f, float (*out)[2], int max) {
+    int n = film_audio(f, out, max);
+    if (f->bed)
+        dub(f, out, n);
+    return n;
+}
 void film_close(Film *f) {
     if (!f)
         return;
@@ -183,5 +245,6 @@ void film_close(Film *f) {
     free(f->vi);
     free(f->ai);
     free(f->line);
+    free(f->bed);
     free(f);
 }

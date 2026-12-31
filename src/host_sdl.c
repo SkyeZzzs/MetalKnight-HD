@@ -119,6 +119,11 @@ static void snap(const char *n) {
     char p[400];
     snprintf(p, 400, "%s/%s.ppm", getenv("SHOTS") ? getenv("SHOTS") : "/tmp", n);
     FILE *f = fopen(p, "wb");
+    if (!f) {
+        h_log("cannot write screenshot %s\n", p);
+        free(d);
+        return;
+    }
     fprintf(f, "P6\n%d %d\n255\n", ww, wh);
     for (int y = wh - 1; y >= 0; y--)
         fwrite(d + y * ww * 3, 1, ww * 3, f);
@@ -421,24 +426,25 @@ static void info_draw(void) {
     if (z < 14)
         z = 14;
     int n = 0;
-    snprintf(b[n++], 120, "Display: %d Hz   window %d x %d", refresh_hz, ww, wh);
-    snprintf(b[n++], 120, "Pictures drawn: %.1f per second (slowest %.1f ms)", sh_fps, sh_max);
+    snprintf(b[n++], 120, game_english ? "Display  %d Hz   Window  %d x %d" : "刷新率  %d Hz   窗口  %d x %d", refresh_hz, ww, wh);
+    snprintf(b[n++], 120, game_english ? "%.1f fps   Slowest frame  %.1f ms" : "每秒 %.1f 帧   最慢一帧  %.1f ms", sh_fps, sh_max);
     if (test_ms > 0)
-        snprintf(b[n++], 120, "Speed test: %.1f ms per picture, enough for %d per second", test_ms, (int)(1000 / test_ms));
+        snprintf(b[n++], 120, game_english ? "Speed test  %.1f ms per frame, up to %d fps" : "性能测试  每帧 %.1f ms，约每秒 %d 帧",
+                 test_ms, (int)(1000 / test_ms));
     else
-        snprintf(b[n++], 120, "Speed test: press " CMD_NAME "+T");
+        snprintf(b[n++], 120, "%s", game_english ? "Press " CMD_NAME "+T for a speed test" : "按 " CMD_NAME "+T 测试性能");
     if (in_battle) {
-        snprintf(b[n++], 120, "Game steps: %d per second", sh_step);
-        snprintf(b[n++], 120, "Battle view: %d x %d (original 480 x 448)   machines %d", scene_stat(1), scene_stat(2),
+        snprintf(b[n++], 120, game_english ? "Simulation  %d steps per second" : "游戏逻辑  每秒 %d 步", sh_step);
+        snprintf(b[n++], 120, game_english ? "Battle view  %d x %d (original 480 x 448)   Mechs  %d"
+                                            : "视野  %d x %d（原版 480 x 448）   机甲  %d", scene_stat(1), scene_stat(2),
                  scene_stat(3));
-        snprintf(b[n++], 120,
-                 ww > 2900 ? "Battlefield drawn at %d x %d   (" CMD_NAME "+R: 2K / full)" : "Battlefield drawn at %d x %d",
-                 scene_stat(4), scene_stat(5));
+        const char *hint = ww <= 2900 ? "" : game_english ? "   " CMD_NAME "+R   2K / full" : "   " CMD_NAME "+R   2K / 全分辨率";
+        snprintf(b[n++], 120, game_english ? "Rendering  %d x %d%s" : "渲染分辨率  %d x %d%s", scene_stat(4), scene_stat(5), hint);
     }
     q_begin(0, ww, wh, 0, wh, ww, 0);
     q_quad(white_tex, z * .5f, z * .5f, z * 37, z * (1.35f * n + .8f), 0, 0, 1, 1, RGBA(0, 0, 0, 170), BL_ALPHA);
     for (int i = 0; i < n; i++)
-        gfx_text(z, z * (.8f + 1.35f * i), z, b[i], RGBA(255, 226, 150, 255));
+        gfx_utf8(z, z * (.8f + 1.35f * i), z, b[i], RGBA(255, 226, 150, 255));
     q_flush();
     gfx_untarget();
 }
@@ -564,6 +570,29 @@ static void ev_pump(void) {
             break;
         }
 }
+// 自动测试直接比对游戏交给音频设备的 PCM 数据，检查语音资源、频率和事件映射。
+static void check_voices(void) {
+    int count = 0;
+    for (int i = 0; i < 28; i++) {
+        int id = i < 15 ? 5100 + i : 5200 + i - 15;
+        char name[32];
+        long len;
+        snprintf(name, sizeof name, "en/%d.wav", id);
+        const u8 *p = pak_get(name, &len);
+        if (!p || len <= 44)
+            die("missing voice %d", id);
+        for (int j = 1; j < 2048; j++) {
+            const SBuf *b = sb + j;
+            if (b->used && b->mem && b->n == len - 44 && b->ch == 1 && b->bits == 16 && b->rate == 44100 &&
+                b->freq == 44100 && !memcmp(PTR(b->mem), p + 44, b->n)) {
+                count++;
+                break;
+            }
+        }
+    }
+    h_log("English PCM buffers matched: %d/28\n", count);
+}
+static void view_film(const char *n, int seek);
 static void script(void) {
     if (iev < nev && ev[iev].t <= 1000 + frames * 16.6667) {
         char *c = ev[iev++].c;
@@ -621,7 +650,12 @@ static void script(void) {
                   gclock, scene_stat(0), pt_max, pt_n[0], pt_n[1], pt_n[2], pt_n[3]);
             pt_max = 0;
             memset(pt_n, 0, sizeof pt_n);
-        } else if (sscanf(c, "shot %59s", n) == 1)
+        } else if (!strncmp(c, "voices", 6))
+            check_voices();
+        else if (sscanf(c, "filmshot %59s %d", n, &x) == 2 && x >= 0 &&
+                 (!strcmp(n, "gen0") || !strcmp(n, "a0") || !strcmp(n, "b0") || !strcmp(n, "c0")))
+            view_film(n, x);
+        else if (sscanf(c, "shot %59s", n) == 1)
             snap(n);
         else if (sscanf(c, "mir %59s", n) == 1) {
             extern void gfx_dump(const char *);
@@ -750,13 +784,14 @@ static void speed_test(int all) {
 // 切到别的程序时整局游戏（时间、声音、画面）都停住，回来再继续；窗口模式下画面上写明“已暂停”
 static void pause_draw(void) {
     float z = wh / 14.f;
-    const char *a = "\xd2\xd1\xd4\xdd\xcd\xa3", *b = "Paused - click here to go on";
+    const char *a = game_english ? "Paused" : "已暂停";
+    const char *b = game_english ? "Click to resume" : "点击继续游戏";
     q_begin(0, ww, wh, 0, wh, ww, 0);
     q_quad(white_tex, 0, 0, ww, wh, 0, 0, 1, 1, RGBA(0, 0, 0, 130), BL_ALPHA);
     q_quad(white_tex, 0, wh * .42f - z * .55f, ww, z * 3.0f, 0, 0, 1, 1, RGBA(0, 0, 0, 150), BL_ALPHA);
-    float w1 = gfx_text(0, -999, z, a, 0), w2 = gfx_text(0, -999, z * .42f, b, 0);
-    gfx_text((ww - w1) / 2, wh * .42f, z, a, RGBA(255, 226, 150, 255));
-    gfx_text((ww - w2) / 2, wh * .42f + z * 1.35f, z * .42f, b, RGBA(235, 235, 235, 255));
+    float w1 = gfx_utf8(0, -999, z, a, 0), w2 = gfx_utf8(0, -999, z * .42f, b, 0);
+    gfx_utf8((ww - w1) / 2, wh * .42f, z, a, RGBA(255, 226, 150, 255));
+    gfx_utf8((ww - w2) / 2, wh * .42f + z * 1.35f, z * .42f, b, RGBA(235, 235, 235, 255));
     q_flush();
     gfx_untarget();
 }
@@ -925,6 +960,9 @@ static int film_path(const char *n, char *o) {
     for (; n[i] && n[i] != '.' && i < 60; i++)
         b[i] = n[i] >= 'A' && n[i] <= 'Z' ? n[i] + 32 : n[i];
     b[i] = 0;
+    // 原程序还会请求旧的厂标短片。保留旧文件名的兼容性，但不导入、播放或分发短片。
+    if (!strcmp(b, "overmax0"))
+        return -1;
     for (int k = 0; k < 4; k++) {
         snprintf(o, 1200, "%s/films/%s.%s", k & 1 ? save_dir : res_dir, b, k & 2 ? "avi" : "mpg");
         if (os_stat(o, NULL, NULL, NULL))
@@ -934,20 +972,78 @@ static int film_path(const char *n, char *o) {
 }
 int host_film(const char *n) {
     char p[1200];
-    return film_path(n, p);
+    return film_path(n, p) != 0;
 }
-int host_films(void) {  // 光盘上的五部影片找到了几部；缺了的话游戏会一直请玩家放入光盘
-    static const char *const N[] = { "a0", "b0", "c0", "gen0", "overmax0" };
+int host_films(void) {
+    static const char *const N[STORY_FILMS] = { "a0", "b0", "c0", "gen0" };
     int n = 0;
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < STORY_FILMS; i++)
         n += host_film(N[i]);
     return n;
 }
+// 片头的前四张字卡本来只有约 1 秒，头两张在切到下一镜后多留一行字幕。
+static void film_titles(const Film *m, double now, float h) {
+    const char *caption = NULL;
+    if (m->intro && now >= 77.15) {
+        // 导入的旧版片头末尾另有一行公司信息，在两种语言下都遮掉这一行。
+        q_quad(white_tex, 0, wh * .5f + h * .348f, ww, h * .152f + 1, 0, 0, 1, 1, RGBA(0, 0, 0, 255), BL_NONE);
+    }
+    if (m->intro && !game_english)
+        return;
+    if (m->intro) {
+        static const struct {
+            double start, end;
+            const char *title, *subtitle;
+        } cards[] = {
+            {9.42, 10.76, "PEACE", "The world has forgotten what peace means."},
+            {32.02, 33.17, "WAR", "The shadow of war descends."},
+            {43.89, 45.16, "TYRANNY     DIVISION", NULL},
+            {54.84, 56.08, "SALVATION     DESTRUCTION", NULL}
+        };
+        for (int i = 0; i < 4; i++) {
+            double t = now - cards[i].start;
+            if (t < 0)
+                break;
+            if (now < cards[i].end) {
+                const char *s = cards[i].title;
+                float z = h * .071f, w = gfx_text(0, 0, z, s, 0);
+                q_quad(white_tex, 0, (wh - h) / 2, ww, h, 0, 0, 1, 1, RGBA(0, 0, 0, 255), BL_NONE);
+                int red = 235 - (int)(t * 63);
+                gfx_text((ww - w) / 2, (wh - z) / 2, z, s, RGBA(red, 46, 35, 255));
+            }
+            if (t < 2.55)
+                caption = cards[i].subtitle;
+        }
+        if (now >= 75.1 && now < 79.45)
+            caption = "METAL KNIGHT   /   DARK FRONT";
+    } else if (m->firehawk) {
+        // 中英文的冷笑与停顿不在同一时刻，单独对齐两种原声。
+        if (now >= 80.70 && now < (game_english ? 84.30 : 83.73))
+            caption = game_english ? "White. This is your last chance." : "怀特，这是你最后的机会啦。";
+        if (now >= (game_english ? 84.42 : 83.78) && now < 85.63)
+            caption = game_english ? "[chuckles]" : "（冷笑）";
+        if (now >= 89.06 && now < 90.78)
+            caption = game_english ? "You madman!" : "你这个疯子！";
+        if (now >= (game_english ? 90.97 : 91.11) && now < 93.82)
+            caption = game_english ? "I fight only for freedom and democracy!" : "我只会为自由和民主而战！";
+        if (now >= (game_english ? 93.90 : 93.98) && now < 95.40)
+            caption = game_english ? "Go to hell!" : "见鬼去吧！";
+    }
+    if (!caption)
+        return;
+    float z = h * .051f, w = gfx_utf8(0, 0, z, caption, 0);
+    float x = (ww - w) / 2, y = wh * .5f + h * .37f;
+    q_quad(white_tex, x - z * .40f, y - z * .14f, w + z * .8f, z * 1.38f, 0, 0, 1, 1, RGBA(0, 0, 0, 190), BL_ALPHA);
+    gfx_utf8(x, y, z, caption, RGBA(255, 248, 230, 255));
+}
 void film_play(const char *n) {
-    char p[1200];
     if (test_mode && !getenv("FILMS"))
         return;
-    if (!film_path(n, p))
+    view_film(n, -1);
+}
+static void view_film(const char *n, int seek) {
+    char p[1200];
+    if (film_path(n, p) <= 0)
         return;
     Film *m = film_open(p);
     if (!m) {
@@ -962,7 +1058,7 @@ void film_play(const char *n) {
     keys[27] = keys[13] = keys[32] = keys[1] = 0;
     tap = 0;
     while (st >= 0 && !tap && !quit_ask) {
-        double now = host_time() - t0;
+        double now = seek < 0 ? host_time() - t0 : seek * .001;
         st = film_picture(m, now, rgb);
         if (st > 0) {
             glBindTexture(GL_TEXTURE_2D, t);
@@ -974,7 +1070,14 @@ void film_play(const char *n) {
         glClearColor(0, 0, 0, 1);
         glClear(GL_COLOR_BUFFER_BIT);
         q_quad(t, (ww - w * s) / 2, (wh - h * s) / 2, w * s, h * s, 0, 0, 1, 1, ~0u, BL_NONE);
+        film_titles(m, now, h * s);
         q_flush();
+        if (seek >= 0) {
+            char shot[96];
+            snprintf(shot, sizeof shot, "%.55s-%d", n, seek);
+            snap(shot);
+            break;
+        }
         SDL_GL_SwapWindow(win);
         snd_film_pump(m);
         ev_pump();
@@ -1033,6 +1136,16 @@ static int open_window(int small) {
     int W = small ? 1120 : 1600, H = small ? 700 : 900;
     if (getenv("WIN"))
         sscanf(getenv("WIN"), "%dx%d", &W, &H);
+    else if (small) {
+        SDL_Rect desktop;
+        if (!SDL_GetDisplayUsableBounds(0, &desktop) && desktop.w > 100 && desktop.h > 100) {
+            float scale = fminf((desktop.w - 32) / 1120.f, (desktop.h - 64) / 700.f);
+            if (scale < 1) {
+                W = (int)(1120 * scale);
+                H = (int)(700 * scale);
+            }
+        }
+    }
     if (test_mode || small || getenv("WINDOWED"))
         full = 0;
     win = SDL_CreateWindow("DarkFront HD", 0x2fff0000, 0x2fff0000, W, H, 0x2 | 0x20 | 0x2000 | (full ? 0x1001 : 0));
@@ -1080,7 +1193,7 @@ int main(int argc, char **argv) {
         if (ev0.type == SDL_DROPFILE)
             from = ev0.drop.file;
 #endif
-    int setup = from || !have_game() || host_films() < 5 || setup_wanted();
+    int setup = from || !have_game() || host_films() < STORY_FILMS || setup_wanted();
     if (!open_window(setup))
         return 3;
     M = h_bigalloc(0x40000000ull);
@@ -1088,8 +1201,14 @@ int main(int argc, char **argv) {
     scene_init();
     if (gfx_opt > 0)
         scene_level(gfx_opt);
+    if (!choose_language(&from)) {
+        SDL_Quit();
+        return 0;
+    }
+    setup |= from != NULL;
+    h_log("language %s\n", game_english ? "en" : "zh");
     if (setup) {
-        if (!setup_run(from) || !have_game() || host_films() < 5)
+        if (!setup_run(from) || !have_game() || host_films() < STORY_FILMS)
             return 0;
         gfx_repack();
         if (!test_mode && !getenv("WINDOWED")) {

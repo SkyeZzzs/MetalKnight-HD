@@ -23,6 +23,14 @@ At fixed addresses the interpreter calls functions of this project instead of (o
 
 The game works in steps of about 16 ms. The battlefield is drawn once per screen refresh, and moving things are placed between their last two positions, so the movement is smooth at any refresh rate.
 
+## Language selection
+
+`setup.c` shows the language picker before opening the game or its import assistant. The file `language.txt` stores the last choice in the settings folder. Save files, game rules and map scripts are shared.
+
+The three UTF-8 tables in `assets/en` contain the interface strings, campaign briefings and player credits. `make_pak.py` converts each Chinese key to GBK and wraps mission text using the actual advances in the font atlas. `gfx.c` looks up the English text before drawing. `labels.c` replaces lettering that was painted into the menus, including the moving parts of the metal selector. The original hit areas stay in place.
+
+`win32.c` maps 28 voice resources to local WAV files for English. `film.c` mixes the two English dialogue clips at playback time. `host_sdl.c` draws captions in the chosen language. The [recording table](VOICE.md) gives the lines and the corresponding game events.
+
 ## First start
 
 - `import.c` looks for the game in folders, FAT disk images and ISO 9660 images. It reads the images itself. Archives are unpacked with the `bsdtar` that comes with macOS and Windows 10/11.
@@ -37,6 +45,7 @@ The result is `pictures.dat`: a list of records `HDIT`, name (56 bytes), length,
 
 | Folder | Content |
 | --- | --- |
+| `assets/en` | Translation tables and 30 mono PCM recordings at 44.1 kHz |
 | `assets/m` | 49 machine parts as triangle meshes with colours and joints, made with the Blender scripts in `tools/models` |
 | `assets/x/detail`, `detail2` | seamless textures for soil, grass, gravel, snow and rock, computed by `tools/make_detail.py` |
 | `assets/x/font`, `unicode` | Chinese and Latin letters as a distance field, from Noto Sans SC |
@@ -47,7 +56,9 @@ None of them contains a picture of the original game.
 
 ## Tests
 
-`tests/run.sh tests/first-mission.txt DATA_FOLDER` starts the Linux version without a screen, begins the first mission and saves two pictures. `DATA_FOLDER` is a folder that a first start has prepared.
+`tests/run.sh tests/first-mission.txt DATA_FOLDER` starts the Linux version without a screen, begins the first mission and saves pictures at each step. `DATA_FOLDER` is a folder that a first start has prepared.
+
+Set `MKLANG=en` or `MKLANG=zh` and `MKCHOICE=1` to capture the language screen in scripted tests. The `voices` command compares each English PCM recording to the sound buffers loaded by the game. Expect 28 matches in English and zero in Chinese. Use `filmshot gen0 10005` for a title card or `filmshot a0 92400` for a dialogue subtitle. The second argument is milliseconds from the start of the film.
 
 The environment variable `MKSCRIPT` names the script file that replaces the mouse. A line is `<milliseconds after the last line> <command>`:
 

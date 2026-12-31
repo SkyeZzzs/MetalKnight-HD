@@ -4,7 +4,7 @@
 
 [跳到简体中文](#简体中文)　 |　 [Download](#download) · [Install](#install) · [Screenshots](#screenshots) · [Player guide](docs/GUIDE.md)
 
-Play **Metal Knight: Dark Front**, the 1998 real-time strategy game by Object Software, on macOS and Windows. Design a mech from 49 interchangeable parts, then zoom in to see it walk, roll or fly across the battlefield. The game is in Chinese and supports single-player mode.
+Play the 1998 real-time strategy game **Metal Knight: Dark Front** in **English or Simplified Chinese** on macOS and Windows. Lead one of three armies, build your own mechs from 49 interchangeable parts and zoom in to see them walk, roll or fly across the battlefield. Single-player only.
 
 ![Eight builds combining wheels, tracks and articulated legs with different weapons](docs/machines.png)
 
@@ -12,17 +12,17 @@ Play **Metal Knight: Dark Front**, the 1998 real-time strategy game by Object So
 
 ### Download
 
-**Choose one complete ZIP below.** Each ZIP includes the game data, HD graphics, installer and bilingual manual. The installer, app and shortcuts are named **DarkFront HD**. You can start playing without importing a separate copy.
+**Choose one Complete ZIP.** Each includes the game, HD graphics, music, both voice tracks, installer and bilingual manual. Play offline after installation. Look for **DarkFront HD** in Applications or the Start menu.
 
-| Computer | System requirement | DarkFront HD 1.3.0 |
+| Computer | System requirement | DarkFront HD 1.4.0 |
 | --- | --- | --- |
-| Mac with Apple silicon (M series) | macOS 11 or later | [Download for Apple silicon · 389 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-M-series.zip) |
-| Mac with an Intel processor | macOS 10.13 or later | [Download for Intel Mac · 389 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-Intel.zip) |
-| Windows PC | Windows 7 SP1, 10 or 11 (x64) | [Download for Windows · 391 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Windows-7-10-11.zip) |
+| Mac with Apple silicon (M series) | macOS 11 or later | [Download for Apple silicon · 386 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Complete-Mac-M-series.zip) |
+| Mac with an Intel processor | macOS 10.13 or later | [Download for Intel Mac · 386 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Complete-Mac-Intel.zip) |
+| Windows PC | Windows 7 SP1, 10 or 11 (x64) | [Download for Windows · 354 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Complete-Windows-7-10-11.zip) |
 
 On a Mac, open **Apple menu → About This Mac**. If the chip name starts with Apple M, choose Apple silicon. If the processor says Intel, choose Intel Mac. All versions need a graphics driver with **OpenGL 3.3**. Allow about 2 GB of free space for the ZIP, extraction and installation.
 
-If a direct link fails, open [Releases → Assets](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.3.0) and choose the ZIP with **Complete** and your platform in its name. GitHub’s **Code → Download ZIP** and **Source code** links contain the project source. [SHA-256 checksums](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/SHA256SUMS.txt) cover all seven packages.
+If a direct link fails, open [Releases → Assets](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.4.0) and choose the ZIP with **Complete** and your platform in its name. GitHub’s **Code → Download ZIP** and **Source code** links contain the project source. [SHA-256 checksums](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/SHA256SUMS.txt) cover all seven packages.
 
 ### Install
 
@@ -35,17 +35,27 @@ If a direct link fails, open [Releases → Assets](https://github.com/SkyeZzzs/M
 **Windows**
 
 1. Right-click the downloaded ZIP and choose **Extract All**.
-2. In the extracted folder, run `DarkFront HD Windows Setup.exe` and follow the installer. The installer is unsigned, so Windows may show a warning. Verify the download before proceeding.
-3. Launch **DarkFront HD** from the desktop or Start menu. The default location is `%LOCALAPPDATA%\Programs\DarkFront HD\DarkFrontHD.exe`. Open `Manual.html` in the extracted folder for controls and troubleshooting.
+2. In the extracted folder, run `DarkFront HD Windows Setup.exe`, choose the installer language and follow the prompts. The installer is unsigned, so Windows may show a warning. Verify the download before proceeding.
+3. Launch **DarkFront HD** from the desktop or Start menu. The default location is `%LOCALAPPDATA%\Programs\DarkFront HD\DarkFrontHD.exe`.
 
-**First launch**　The complete edition opens the game directly. If you see a prompt for `mk.exe`, confirm that you installed a **Complete** ZIP. The smaller player-only builds ask for your own files.
+### Choose your language
+
+1. Click **English** or press **2** for English text and voices. Click **简体中文** or press **1** for Chinese text and the original Mandarin voices. You can also use **Tab** or the arrow keys, then **Enter**. **Esc** closes the language screen and quits.
+2. Once the intro starts, press **Esc** to skip it. Select **New Game**, choose a faction and difficulty, then hover over a highlighted region to read the briefing. Click the region to deploy.
+3. Restart to switch languages. The previous choice is highlighted and both languages share the same saves. Open `Manual.html` in the extracted folder for controls and troubleshooting.
+
+<p align="center"><img src="docs/screenshots/language.webp" width="640" alt="Choose Simplified Chinese or English before the intro"></p>
+
+The language setting covers menus, campaigns, objectives, unit details, research, battle reports and story dialogue. Five synthetic voices perform the 28 English battle calls and two speaking roles in the Firehawk ending. [Read the Mandarin transcript and English translation](docs/VOICE.md).
+
+**Asked for `mk.exe`?** Check that you installed the **Complete** ZIP. The smaller standalone player requires your own game files.
 
 **Windows graphics**　Windows 7 requires Service Pack 1. If the player reports a missing OpenGL 3.3 context, check the graphics driver and try a local session instead of Remote Desktop.
 
 <details>
-<summary>Already have the Chinese game? Download the standalone player (18–23 MiB)</summary>
+<summary>Already have the Chinese game? Download the standalone player (21–25 MiB)</summary>
 
-[Apple silicon DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg) · [Intel DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Intel.dmg) · [Windows installer](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Setup.exe) · [Windows portable ZIP](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Portable.zip)
+[Apple silicon DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-macOS-Apple-Silicon.dmg) · [Intel DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-macOS-Intel.dmg) · [Windows installer](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Windows-Setup.exe) · [Windows portable ZIP](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Windows-Portable.zip)
 
 Install the DMG or EXE directly. For the portable ZIP, extract everything and run `DarkFrontHD.exe`. Select the folder containing the Chinese `mk.exe` (887,296 bytes), an image or an archive. Provide the original disc movies if prompted. Allow about 1.5 GB of free space while the player prepares the HD graphics. [Import instructions](docs/GUIDE.md#first-start)
 
@@ -55,16 +65,18 @@ Install the DMG or EXE directly. For the portable ZIP, extract everything and ru
 
 ### Screenshots
 
-| First mission · squad selection | Zoomed view · construction menu |
+| Choose a faction | Read the briefing |
 | :---: | :---: |
+| [![Three playable factions](docs/screenshots/faction.webp)](docs/screenshots/faction.webp) | [![Mission briefing on the campaign map](docs/screenshots/brief.webp)](docs/screenshots/brief.webp) |
+| **Select a squad** | **Zoom in to build** |
 | [![Squad selected around the headquarters](docs/screenshots/battlefield.webp)](docs/screenshots/battlefield.webp) | [![A construction unit and available buildings](docs/screenshots/construction.webp)](docs/screenshots/construction.webp) |
 
 Use the wheel to zoom and press **H** to return to headquarters. Units on both sides move at half speed by default. Damage, reload times and mission clocks keep their original values. Set `mech-speed = 100` in [settings.txt](docs/GUIDE.md#settings) and restart to restore the original pace.
 
 ### Compatibility checks
 
-- **Mac** — The complete edition installed and reached the first mission on Apple silicon (macOS 27.3) and Intel (macOS 15.8.3). The Intel test used low graphics settings and software rendering.
-- **Windows** — The installer created working shortcuts on Windows Server 2022 and 2025. The game reached the first mission on both using software rendering. It also reached the first mission under Wine with Windows 7 SP1, 10 and 11 profiles. Native desktop editions of Windows remain untested.
+- **Mac** · Tested both languages through the first mission on Apple silicon (macOS 27.3), including loading an English save in Chinese.
+- **Windows** · The complete installer targets 64-bit Windows 7 SP1, 10 and 11. Native desktop editions of Windows remain untested.
 
 [Controls](docs/GUIDE.md#keyboard-shortcuts) · [Troubleshooting](docs/GUIDE.md#if-something-does-not-work) · [Build and test](docs/BUILDING.md) · [How it works](docs/HOW-IT-WORKS.md) · [Changelog](CHANGELOG.md)
 
@@ -76,7 +88,7 @@ The player code uses the [MIT license](LICENSE), with [separate terms for third-
 
 [Back to English](#english)　 |　 [下载完整版](#下载完整版) · [安装与启动](#安装与启动) · [实机画面](#实机画面) · [中文手册](docs/GUIDE.zh-CN.md)
 
-在 **macOS 和 Windows** 上重玩目标软件 1998 年的即时战略游戏《铁甲风暴：黑色战线》。从 49 个部件中挑选底盘、机身和武器，再拉近视角，看自己组装的机甲走上战场。游戏为中文版，目前支持单机模式。
+在 **macOS 和 Windows** 上用**简体中文或英文**重玩 1998 年的即时战略游戏《铁甲风暴：黑色战线》。选择三大阵营之一，从 49 个部件中挑选底盘、机身和武器，再拉近视角，看自己组装的机甲走上战场。目前支持单机模式。
 
 ![八种三维机甲组合，展示轮式、履带式和多足底盘](docs/machines.png)
 
@@ -84,17 +96,17 @@ The player code uses the [MIT license](LICENSE), with [separate terms for third-
 
 ### 下载完整版
 
-**按电脑类型下载下表中的一个 ZIP 即可。** 安装包、应用和快捷方式沿用 **DarkFront HD** 名称。完整包内含游戏数据、高清资源、安装程序和中英文手册，安装后直接启动，无需另行导入游戏。
+**按电脑类型下载下表中的一个 ZIP 即可。** 完整包内含游戏数据、高清资源、音乐、中英文配音、安装程序和双语手册，安装后可离线游玩。应用和快捷方式名为 **DarkFront HD**。
 
-| 电脑类型 | 系统要求 | DarkFront HD 1.3.0 |
+| 电脑类型 | 系统要求 | DarkFront HD 1.4.0 |
 | --- | --- | --- |
-| Apple 芯片 Mac（M 系列） | macOS 11 或更新 | [下载 M 系列完整版 · 389 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-M-series.zip) |
-| Intel 处理器 Mac | macOS 10.13 或更新 | [下载 Intel Mac 完整版 · 389 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Mac-Intel.zip) |
-| Windows 电脑 | Windows 7 SP1、10 或 11（x64） | [下载 Windows 完整版 · 391 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Complete-Windows-7-10-11.zip) |
+| Apple 芯片 Mac（M 系列） | macOS 11 或更新 | [下载 M 系列完整版 · 386 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Complete-Mac-M-series.zip) |
+| Intel 处理器 Mac | macOS 10.13 或更新 | [下载 Intel Mac 完整版 · 386 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Complete-Mac-Intel.zip) |
+| Windows 电脑 | Windows 7 SP1、10 或 11（x64） | [下载 Windows 完整版 · 354 MiB](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Complete-Windows-7-10-11.zip) |
 
 **如何判断 Mac 型号？** 点左上角苹果菜单 → **关于本机**。芯片名称以 Apple M 开头，选 M 系列。处理器显示 Intel，选 Intel 版。所有版本都需要支持 **OpenGL 3.3** 的显卡和驱动。建议预留约 2 GB 空间用于下载、解压和安装。
 
-若直接下载失败，请打开 [Releases → Assets](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.3.0)，选择文件名含 **Complete** 和对应平台的 ZIP。页面上方的 **Code → Download ZIP** 和 **Source code** 是源码包，无法直接安装游戏。七个下载包均可核对 [SHA-256 校验值](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/SHA256SUMS.txt)。
+若直接下载失败，请打开 [Releases → Assets](https://github.com/SkyeZzzs/MetalKnight-HD/releases/tag/v1.4.0)，选择文件名含 **Complete** 和对应平台的 ZIP。页面上方的 **Code → Download ZIP** 和 **Source code** 是源码包，无法直接安装游戏。七个下载包均可核对 [SHA-256 校验值](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/SHA256SUMS.txt)。
 
 ### 安装与启动
 
@@ -107,36 +119,48 @@ The player code uses the [MIT license](LICENSE), with [separate terms for third-
 **Windows**
 
 1. 右键单击下载的 ZIP，选择 **全部提取**。
-2. 打开解压后的文件夹，双击 `DarkFront HD Windows Setup.exe`，按照向导安装。安装程序未签名，Windows 可能提示风险，请先核对来源和校验值。
-3. 从桌面或开始菜单启动 **DarkFront HD**。默认程序路径为 `%LOCALAPPDATA%\Programs\DarkFront HD\DarkFrontHD.exe`。解压目录里的 `Manual.html` 包含操作说明与常见问题。
+2. 打开解压后的文件夹，双击 `DarkFront HD Windows Setup.exe`，选择安装程序语言，按照向导安装。安装程序未签名，Windows 可能提示风险，请先核对来源和校验值。
+3. 从桌面或开始菜单启动 **DarkFront HD**。默认程序路径为 `%LOCALAPPDATA%\Programs\DarkFront HD\DarkFrontHD.exe`。
 
-**首次启动**　完整版会直接进入游戏。如果出现选择 `mk.exe` 的窗口，请确认安装的是带 **Complete** 字样的完整包。体积较小的独立运行器需要自备游戏。
+### 选择语言
+
+1. 点击 **简体中文** 或按 **1**，使用中文界面和原版中文配音。点击 **English** 或按 **2**，使用英文界面和英文配音。也可以按 **Tab** 或方向键切换，再按 **回车** 确认。在选择界面按 **Esc** 会退出游戏。
+2. 开始播放片头后，按 **Esc** 可跳过影片。点击 **开始新游戏**，选择阵营和难度，鼠标移到地图上的高亮地区阅读任务简报，点击该地区进入战斗。
+3. 重新启动即可切换语言。程序会高亮上次选择，中英文共用存档。解压目录里的 `Manual.html` 包含操作说明与常见问题。
+
+<p align="center"><img src="docs/screenshots/language.webp" width="640" alt="片头播放前的中英文选择界面"></p>
+
+菜单、战役、任务目标、机甲资料、科技研究、战报和剧情对白随语言切换。英文版使用五种合成声线，覆盖 28 条战场语音和火鹰军团结局的两名说话角色。[查看中文听写稿与英文配音对照](docs/VOICE.md)。
+
+**如果提示选择 `mk.exe`**，请确认安装的是文件名带 **Complete** 的完整包。体积较小的独立运行器需要自备游戏。
 
 **Windows 显卡要求**　Windows 7 需安装 SP1。如果启动时提示不支持 OpenGL 3.3，请先检查显卡驱动。使用远程桌面时，建议切换到本机桌面再试。
 
 <details>
-<summary>已有中文版游戏？下载独立运行器（约 18–23 MiB）</summary>
+<summary>已有中文版游戏？下载独立运行器（约 21–25 MiB）</summary>
 
-[Mac M 系列 DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg) · [Mac Intel DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-macOS-Intel.dmg) · [Windows 安装版](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Setup.exe) · [Windows 免安装版](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.3.0/DarkFront-HD-1.3.0-Windows-Portable.zip)
+[Mac M 系列 DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-macOS-Apple-Silicon.dmg) · [Mac Intel DMG](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-macOS-Intel.dmg) · [Windows 安装版](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Windows-Setup.exe) · [Windows 免安装版](https://github.com/SkyeZzzs/MetalKnight-HD/releases/download/v1.4.0/DarkFront-HD-1.4.0-Windows-Portable.zip)
 
 Mac 打开 DMG 并拖入应用程序，Windows 运行安装程序或完整解压免安装版后打开 `DarkFrontHD.exe`。首次启动选择包含中文版 `mk.exe`（887,296 字节）的游戏文件夹、映像或压缩包。按需提供原版光盘影片，预留约 1.5 GB 空间生成高清资源。[详细导入说明](docs/GUIDE.zh-CN.md#第一次启动)
 
-![独立运行器首次导入界面](docs/screenshots/first-run.webp)
+![独立运行器首次导入界面](docs/screenshots/first-run-zh.webp)
 
 </details>
 
 ### 实机画面
 
-| 第一关 · 编队与视野 | 拉近查看工程机甲与建造菜单 |
+| 选择阵营 | 查看任务简报 |
 | :---: | :---: |
-| [![总部附近的战斗机甲编队](docs/screenshots/battlefield.webp)](docs/screenshots/battlefield.webp) | [![选中工程机甲后，右侧显示可建造的设施](docs/screenshots/construction.webp)](docs/screenshots/construction.webp) |
+| [![三个可选阵营](docs/screenshots/faction-zh.webp)](docs/screenshots/faction-zh.webp) | [![战役地图上的任务简报](docs/screenshots/brief-zh.webp)](docs/screenshots/brief-zh.webp) |
+| **第一关的机甲编队** | **拉近查看建造菜单** |
+| [![总部附近的战斗机甲编队](docs/screenshots/battlefield-zh.webp)](docs/screenshots/battlefield-zh.webp) | [![选中工程机甲后，右侧显示可建造的设施](docs/screenshots/construction-zh.webp)](docs/screenshots/construction-zh.webp) |
 
 滚轮缩放视野，按 **H** 返回总部。敌我机甲默认半速移动，伤害、装填时间和任务时限保持原值。要恢复原速，在 [settings.txt](docs/GUIDE.zh-CN.md#设置) 中设为 `mech-speed = 100`，重启生效。
 
 ### 兼容性验证
 
-- **Mac**　M 系列（macOS 27.3）和 Intel（macOS 15.8.3）均已安装完整版并进入第一关。Intel 测试使用低画质和软件渲染。
-- **Windows**　在 Windows Server 2022 和 2025 上完成了安装，检查了快捷方式，并使用软件渲染进入第一关。Wine 的 Windows 7 SP1、10、11 三种兼容模式也都进入了第一关，尚未在这三种 Windows 桌面系统上分别实测。
+- **Mac**　已在 M 系列（macOS 27.3）用两种语言进入第一关，并在中文模式读取英文模式下的存档。
+- **Windows**　安装程序面向 64 位 Windows 7 SP1、10、11，尚未在这三个桌面系统上分别实测。
 
 [快捷键](docs/GUIDE.zh-CN.md#快捷键) · [常见问题](docs/GUIDE.zh-CN.md#遇到问题时) · [编译与测试](docs/BUILDING.md) · [运行原理](docs/HOW-IT-WORKS.md) · [更新记录](CHANGELOG.md)
 

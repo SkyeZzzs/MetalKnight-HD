@@ -1,0 +1,223 @@
+# 指令
+移动	Move
+卖	Sell
+攻击	Attack
+防守	Guard
+巡逻	Patrol
+开关	Power
+生产	Produce
+建造	Build
+自动修复	Auto-repair
+设计模板	Design
+升级	Upgrade
+置集结地	Rally point
+暂停	Pause
+结束	End
+返回修理	Repair
+空中打击	Air strike
+连接	Link
+传送至	Teleport to
+断开	Unlink
+# 建筑与据点
+工厂	Factory
+雷达	Radar
+电站	Power plant
+总部	HQ
+修理厂	Repair shop
+超级电站	Super plant
+运载科技中心	Chassis lab
+动力科技中心	Power lab
+武器科技中心	Weapons lab
+装甲科技中心	Armor lab
+测量科技中心	Sensor lab
+导弹炮台	Missile turret
+镭射炮台	Laser turret
+黄金眼	Golden Eye
+电屏塔	Shield tower
+加农炮台	Gun turret
+空防炮	AA gun
+电浆炮	Plasma gun
+时空门	Warp gate
+机场	Airfield
+粒子炮	Particle gun
+电磁炮	Railgun
+地空一体机	Dual Striker
+初级居民点	Small settlement
+中级居民点	Mid-size settlement
+高级居民点	Large settlement
+太空交易船	Space trader
+# 排名和提示
+名次   姓名                阵营        难度           过关             分数	Rank        Name                          Faction           Difficulty          Missions               Score
+请输入姓名:	Enter name:
+电力供应中断	Power offline
+电力供应恢复	Power restored
+请选择要出售的单位.	Select a unit to sell.
+贸易船占领	Trade ship captured
+自动修复关闭	Auto-repair disabled
+自动修复打开	Auto-repair enabled
+无法删除	Cannot delete
+没有合适的机位	No suitable bay
+到达生产上限	Unit limit reached
+研制完毕,新建造选项	Research complete. New options available.
+研制完毕	Research complete
+基地受到攻击	Base under attack!
+部队受到攻击	Units under attack!
+发现敌单位	Enemy sighted
+居民点被占领	We've lost a settlement
+占领成功	Target secured
+建造完毕	Construction complete
+装配完毕	Assembly complete
+电力不足	Low power
+资源不足	Insufficient resources
+设施准备中...	Facility charging...
+请选择其它电屏塔断开连接.	Select a shield tower to unlink.
+请选择其它电屏塔连接.	Select a shield tower to link.
+请选择攻击点.	Select a target.
+请选择传送地.	Choose a teleport destination.
+请选择攻击敌总部.	Target the enemy HQ.
+无法创建游戏	Could not create game
+错误信息	Error
+# 地名沿用原始任务文件中已有的英文拼写
+阿肯多	Akendo
+德拉库加	Dracuja
+勒森卡	Lesenka
+亚罗港	Port Yarrow
+奥兰尼	Orani
+海比托尔	Habitor
+兰马	Ranma
+霍克城	Hork
+洛肯	Rokern
+森克城	Sunktown
+万博	Wanboo
+威利斯	Willis
+阿里克森	Ariksen
+卡洛非达	Calofeda
+图曼沙	Tumansha
+科塔	Kota
+鲁斯兰	Ruthland
+库里金	Kurigin
+赫卡利亚	Hecalia
+切尔斯廷	Chursting
+帕西角	Cape Parsi
+恩巴尔夫	Embarf
+马布罗峰	Maboro Peak
+雷米根	Remigen
+阳肯	Yankeen
+东普顿	Tompton
+托普顿	Tompton
+海恩第诺	Haendino
+海茨堡	Heitzburg
+海兹堡	Heitzburg
+火鹰军团首都	Firehawk capital
+Tompton 地球防卫部队首都	Tompton - Earth Defense capital
+地球防卫部队首都	Earth Defense capital
+# 追加战役
+殊途同归	Convergence
+末日帝国	Empire's End
+致命武器	Lethal Weapon
+突然死亡	Sudden Death
+逃出生天	Breakout
+交叉火力	Crossfire
+四面楚歌	Surrounded
+钢铁战风	Storm of Steel
+兵临城下	At the Gates
+破釜沉舟	No Retreat
+龙争虎斗	Clash of Titans
+魂断蓝桥	A Bridge Too Far
+杀戮时刻	A Time to Kill
+忍无可忍	The Last Straw
+死亡地带	Dead Zone
+狭路相逢	Close Quarters
+勇闯龙潭	Into the Breach
+最高危机	Critical Threat
+无处藏身	Nowhere to Hide
+深入虎穴	The Lion's Den
+# 状态、研发和装配
+复原时间:	Recovery:
+休眠期	Dormant
+待机	Ready
+准备时间:	Charge:
+装备:	Gear:
+视距	Sight
+速度	Speed
+装甲	Armor
+生命	HP
+两栖艇	Amphibian
+魔眼	Evil Eye
+射程上升	Range boost
+机甲视距上升	Mech sight boost
+雷达视距上升	Radar range boost
+建筑装甲上升30%	Building armor +30%
+建筑装甲上升25%	Building armor +25%
+机甲装甲上升30%	Mech armor +30%
+机甲装甲上升25%	Mech armor +25%
+机甲装甲上升20%	Mech armor +20%
+生命值上升30%	HP +30%
+生命值上升25%	HP +25%
+生命值上升20%	HP +20%
+疯人	Madman
+蝎子	Scorpion
+巫师	Koradji
+母鹅	Mother Goose
+毒针	Pricker
+瀑布	Waterfall
+锁链	Chains
+飓风	Hurricane
+野蛮人	Savage
+地狱火 II	Inferno II
+地狱火 I	Inferno I
+行刑者	Slaughter
+刺客	Assassin
+蜂刺 II	Aculeus II
+蜂刺 I	Aculeus I
+火神 II	Fury II
+火神 I	Fury I
+胖子 III	Fat Man III
+胖子 II	Fat Man II
+胖子 I	Fat Man I
+迅猛龙	Raptor
+不死鸟	Phoenix
+鹫	Vulture
+鸵鸟	Ostrich
+草蜢	Grasshopper
+鳄	Crocodile
+哈雷	Harley
+巨蟹	Huge Crab
+龙	Dragon
+虎	Tiger
+狼	Wolf
+硬石	Hard Rock
+游骑兵	Ranger
+鸭子	Duck
+大力神	Hercules
+太阳神	Apollo
+信使神	Mercury
+美杜莎	Medusa
+蟒	Python
+眼镜蛇	Cobra
+响尾蛇	Rattlesnake
+西格马	Sigma
+伽马	Gamma
+贝塔	Beta
+阿尔法	Alpha
+装甲:	Armor:
+功耗:	Draw:
+承载:	Capacity:
+动力:	Power:
+射距: 近	Range: Short
+射距: 中	Range: Medium
+射距: 远	Range: Long
+射速: 快	Rate: Fast
+射速: 中	Rate: Medium
+射速: 慢	Rate: Slow
+重量:	Weight:
+装载:	Load:
+火力:	Damage:
+研究费用:	Research cost:
+火鹰军团	Firehawks
+帝国卫队	Imperial Guard
+地球联邦	Earth Federation
+地球防卫部队	Earth Defense
+简单	Easy
+普通	Normal
+困难	Hard

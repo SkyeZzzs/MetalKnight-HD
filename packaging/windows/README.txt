@@ -1,21 +1,26 @@
-DarkFront HD
-《铁甲风暴：黑色战线》高清版播放程序
-HD player for Metal Knight: Dark Front (1998)
+Metal Knight: Dark Front  |  DarkFront HD
 
-本程序不含游戏本身，您需要自己有一份《铁甲风暴：黑色战线》。
-1. 双击 DarkFrontHD.exe。如果出现“Windows 已保护你的电脑”，点“更多信息”，再点“仍要运行”。
-2. 选择您的游戏：装好的游戏文件夹、放着光盘映像的文件夹，或压缩包。
-3. 等高清画面做完（只做一次），然后开始游戏。
-全屏 / 窗口：Alt+Enter。退出：Alt+F4。
-全部按键、设置和常见问题：双击 Manual.html。
-存档和设置在：%LOCALAPPDATA%\DarkFront HD
+1. Launch DarkFront HD from the desktop or Start menu. In a portable copy,
+   extract the whole folder and open DarkFrontHD.exe.
+2. Click a language, or press 1 for Simplified Chinese or 2 for English.
+   Text and voices change together. Both languages use the same saves.
+3. The Complete package is ready to play. With the standalone player,
+   select your own Chinese game folder, disc image or archive and let the
+   player prepare the HD graphics. See Manual.html for details.
 
-This program does not contain the game. You need your own copy of Metal Knight: Dark Front.
-1. Double-click DarkFrontHD.exe. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
-2. Choose your game: the installed game folder, a folder with disc images, or an archive.
-3. Wait until the HD pictures are ready (only once), then start the game.
-Full screen / window: Alt+Enter. Quit: Alt+F4.
-All keys, settings and help: double-click Manual.html.
-Saved games and settings: %LOCALAPPDATA%\DarkFront HD
+Alt+Enter toggles full screen. Alt+F4 quits.
+Saved games and settings are in %LOCALAPPDATA%\DarkFront HD.
+Requires Windows 7 SP1, 10 or 11 (x64) and an OpenGL 3.3 graphics driver.
+For personal, non-commercial use. Please do not resell or redistribute.
 
-Needs Windows 7 SP1, 8.1, 10 or 11 (64-bit) and a graphics card with OpenGL 3.3.
+铁甲风暴：黑色战线  |  DarkFront HD
+
+1. 从桌面或开始菜单启动 DarkFront HD。若使用免安装版，请完整解压后打开 DarkFrontHD.exe。
+2. 点击语言选项，或按 1 选择简体中文，按 2 选择英语。界面与语音一起切换，两种语言共用存档。
+3. 完整包可直接进入游戏。独立运行器需导入自备的中文版游戏文件夹、光盘映像或压缩包，
+   等待制作高清画面。详见 Manual.html。
+
+按 Alt+Enter 切换全屏与窗口，按 Alt+F4 退出游戏。
+存档和设置保存在 %LOCALAPPDATA%\DarkFront HD。
+需要 Windows 7 SP1、10 或 11（x64）以及支持 OpenGL 3.3 的显卡驱动。
+仅供个人学习与怀旧，请勿用于盈利、转售或二次传播。

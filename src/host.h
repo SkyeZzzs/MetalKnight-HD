@@ -35,7 +35,8 @@ int dx_DirectSoundCreate(void);
 int snd_mciSendString(void);
 void snd_mix(s16 *out, int frames);
 int host_film(const char *name);          // 该影片是否存在
-int host_films(void);                     // 五部影片里有几部
+enum { STORY_FILMS = 4 };                 // 片头和三种结局
+int host_films(void);
 u8 *host_res(const char *name, long *n);  // 程序自带资源
 u8 *res_ptr(int id, u32 *len);
 void die(const char *fmt, ...);

@@ -5,4 +5,5 @@
 *.ico binary
 *.icns binary
 /assets/** binary
+/assets/en/*.tsv diff merge=text text eol=lf
 /third_party/** linguist-vendored

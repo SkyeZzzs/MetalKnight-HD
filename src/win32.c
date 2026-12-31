@@ -3,6 +3,9 @@
 #include "sys.h"
 #include "host.h"
 #include "os.h"
+#include "setup.h"
+#include "pak.h"
+#include "gfx.h"
 #define API(n) static int n(void)
 #define RETV(v, k)                                                                                                               \
     do {                                                                                                                         \
@@ -238,7 +241,30 @@ u32 res_data(u32 mod, u32 h) {
     if (!m || !h)
         return 0;
     u32 rv = R32(h);
-    return m->base + (m->base == 0x400000 ? rv : rva2off(m, rv));
+    u32 addr = m->base + (m->base == 0x400000 ? rv : rva2off(m, rv));
+    // 仅替换英文版的语音，沿用原版的音效通道、音量和触发时机。原文件与游戏逻辑不变。
+    if (game_english && !icmp(m->name, "res09.dll") && !memcmp(PTR(addr), "RIFF", 4)) {
+        int id = res_id(addr) - 900000;
+        if ((id >= 5100 && id <= 5114) || (id >= 5200 && id <= 5212)) {
+            static u32 voices[113];
+            u32 *voice = &voices[id - 5100];
+            if (!*voice) {
+                char file[32];
+                long bytes;
+                snprintf(file, sizeof file, "en/%d.wav", id);
+                u8 *wav = pak_get(file, &bytes);
+                if (!wav || bytes < 44 || bytes > 1024 * 1024 || memcmp(wav, "RIFF", 4) ||
+                    memcmp(wav + 8, "WAVEfmt ", 8) || memcmp(wav + 36, "data", 4) || *(u32 *)(wav + 40) != bytes - 44)
+                    return addr;
+                *voice = g_alloc((u32)bytes);
+                memcpy(PTR(*voice), wav, bytes);
+                if (log_on || getenv("MKTRACE"))
+                    h_log("English voice %d, %ld bytes\n", id, bytes);
+            }
+            return *voice;
+        }
+    }
+    return addr;
 }
 API(k_LoadLibraryA) {
     char *n = S(ARG(0));
@@ -1662,7 +1688,7 @@ API(k_GetDC) {
 API(k_MessageBoxA) {
     h_log("MESSAGEBOX: %s | %s\n", S(ARG(1)), S(ARG(2)));
     cpu_backtrace();
-    host_message(S(ARG(1)));
+    host_message(game_message(S(ARG(1))));
     RETV(1, 4);
 }
 API(k_RegisterWindowMessageA) {

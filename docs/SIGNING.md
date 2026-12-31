@@ -16,7 +16,7 @@ xcrun notarytool store-credentials darkfront --apple-id YOUR@APPLE.ID --team-id 
 Then run this for each of the two disk images:
 
 ```
-packaging/macos/sign-and-notarize.sh "Developer ID Application: Your Name (YOURTEAMID)" darkfront DarkFront-HD-1.3.0-macOS-Apple-Silicon.dmg
+packaging/macos/sign-and-notarize.sh "Developer ID Application: Your Name (YOURTEAMID)" darkfront DarkFront-HD-1.4.0-macOS-Apple-Silicon.dmg
 ```
 
 The script copies the app out of the image, signs it, makes a new image, sends it to Apple, waits for the answer and staples the ticket to the image. Your password stays in your keychain; the script does not see it.

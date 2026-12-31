@@ -14,6 +14,10 @@ struct Film {
     int ch, bits;
     void *dec;
     u8 *line;
+    int intro, firehawk, samples;
+    float (*bed)[2];          // 同一段影片中无人说话的伴奏
+    const u8 *dialogue[2];    // 两位角色的英文录音
+    int frames[2];
 };
 Film *film_open(const char *path);
 int film_picture(Film *f, double t, u8 *rgba);      // 解码到时间 t：1 = 新画面，0 = 不变，-1 = 播完

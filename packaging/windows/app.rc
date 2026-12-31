@@ -15,7 +15,7 @@ BEGIN
       VALUE "FileVersion", "@V@"
       VALUE "ProductVersion", "@V@"
       VALUE "OriginalFilename", "DarkFrontHD.exe"
-      VALUE "LegalCopyright", "MIT licence, see LICENSE.txt"
+      VALUE "LegalCopyright", "Player code: DarkFront HD contributors (MIT). See LICENSE.txt."
     END
   END
   BLOCK "VarFileInfo"

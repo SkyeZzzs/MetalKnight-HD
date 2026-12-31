@@ -16,7 +16,11 @@ typedef struct {
 extern float base_pal[256][3];
 void gfx_tick(void);
 void gfx_init(void);
+void labels_font(const u8 *font, int stride);
+int labels_card(int id, int english);
+void labels_draw(int id, u8 *pixels, int w, int h, float scale, float oy);
 void gfx_hooks(void);
+const char *game_message(const char *s);
 void gfx_frame(int ww, int wh);
 int res_id(u32 a);
 Tex *tex_res(int id);

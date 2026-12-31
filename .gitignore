@@ -45,3 +45,6 @@ Thumbs.db
 .env.*
 *.p12
 *.p8
+
+# 本项目新录制的英文配音，允许跟踪
+!assets/en/*.wav

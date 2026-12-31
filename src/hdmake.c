@@ -2,6 +2,7 @@
 #include "hdmake.h"
 #include "sys.h"
 #include "host.h"
+#include "gfx.h"
 #include "os.h"
 #include "pak.h"
 #include "img.h"
@@ -171,6 +172,8 @@ void hd_pal(int id, u8 pal[256][3]) {
     palette(id, pal);
 }
 static int skip(int i) {  // 不用放大的图：机甲部件（改用三维模型）、战争迷雾等
+    if (labels_card(i, 0))
+        return 1;  // 中英文都重绘的题卡无需生成本地缓存，中文胜负动画仍要保留。
     static const int R[][2] = { { 550, 550 },     { 566, 581 },     { 8000, 10515 },  { 20200, 20200 },   { 22200, 22200 },
                                 { 24300, 24300 }, { 24800, 24800 }, { 27219, 27219 }, { 103000, 107016 }, { 122574, 122575 } };
     for (unsigned k = 0; k < sizeof R / sizeof R[0]; k++)

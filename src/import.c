@@ -52,7 +52,7 @@ static const char *TOP[] = { "mk.exe",      "res00.dll",   "res05.dll",    "res0
                              "color07.dll", "blksoil.lib", "blkgrass.lib", "blksand.lib", "blksnow.lib" };
 enum { NTOP = sizeof TOP / sizeof TOP[0] };
 static const char *SUB[] = { "fonts", "levs", "textinit" };
-static const char *FILM[] = { "a0.avi", "b0.avi", "c0.avi", "gen0.avi", "overmax0.avi" };
+static const char *FILM[STORY_FILMS] = { "a0.avi", "b0.avi", "c0.avi", "gen0.avi" };
 static int track_no(const char *n) {  // track02.ogg → 2
     int t = 0, k = 0;
     if (sscanf(n, "track%d%n", &t, &k) != 1 && sscanf(n, "track %d%n", &t, &k) != 1)
@@ -63,7 +63,7 @@ static int wanted(const char *dir, const char *n) {
     for (int i = 0; i < NTOP; i++)
         if (!strcmp(n, TOP[i]))
             return 1;
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < STORY_FILMS; i++)
         if (!strcmp(n, FILM[i]))
             return 1;
     char d[128];
@@ -572,7 +572,7 @@ static int run(void *u) {
     int best = best_game(&v, dir), tried = 0, opened = 0;
     int extra = 0;
     for (int i = 0; i < nfl; i++)
-        for (int k = 0; k < 5; k++)
+        for (int k = 0; k < STORY_FILMS; k++)
             extra += !strcmp(fl[i].name, FILM[k]);
     if (!best && !extra && narch) {
         im.state = IM_UNPACK;
@@ -596,9 +596,9 @@ static int run(void *u) {
         }
     }
     im.state = IM_COPY;
-    File *film[5] = { 0 }, *trk[31] = { 0 };
+    File *film[STORY_FILMS] = { 0 }, *trk[31] = { 0 };
     for (int i = 0; i < nfl; i++) {
-        for (int k = 0; k < 5; k++)
+        for (int k = 0; k < STORY_FILMS; k++)
             if (!film[k] && !strcmp(fl[i].name, FILM[k]))
                 film[k] = &fl[i];
         int t = track_no(fl[i].name);
@@ -609,7 +609,7 @@ static int run(void *u) {
     }
     im.done = im.total = 0;
     im.films = im.music = im.game = 0;
-    for (int k = 0; k < 5; k++)
+    for (int k = 0; k < STORY_FILMS; k++)
         if (film[k])
             im.films++, im.total += film[k]->size;
     for (int k = 0; k < 31; k++)
@@ -695,7 +695,7 @@ static int run(void *u) {
     snprintf(p, sizeof p, "%s/films", save_dir);
     if (im.films)
         os_mkdirs(p);
-    for (int k = 0; k < 5; k++)
+    for (int k = 0; k < STORY_FILMS; k++)
         if (film[k]) {
             snprintf(p, sizeof p, "%s/films/%s", save_dir, FILM[k]);
             if (!copy_out(film[k], p))

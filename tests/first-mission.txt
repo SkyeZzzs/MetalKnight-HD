@@ -1,8 +1,19 @@
-2500 gclick 320 240
-3000 gclick 320 140
-1500 shot menu
-2500 gclick 320 140
-7100 gclick 268 245
-3500 gmove 400 300
-4000 shot battle
+4000 shot index
+1200 gmove 320 240
+400 gclick 320 240
+4900 shot menu
+500 gmove 320 140
+800 gclick 320 140
+3800 shot level
+800 gclick 320 140
+5600 shot map
+600 gmove 268 245
+1600 shot brief
+900 gclick 268 245
+3700 gmove 400 300
+2200 shot battle
+200 voices
+300 kdown 69
+300 kup 69
+500 shot squad
 100 end
