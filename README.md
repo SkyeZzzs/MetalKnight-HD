@@ -4,7 +4,7 @@
 
 [跳到简体中文](#简体中文)　 |　 [Download](#download) · [Install](#install) · [Screenshots](#screenshots) · [Player guide](docs/GUIDE.md)
 
-Developed by Object Software (Beijing) Co., Ltd., Metal Knight introduced a distinctive mech assembly system to classic Dune II-style RTS gameplay back in 1998. This unofficial modification is for personal, non-commercial preservation only. Redistribution and commercial use are prohibited. Please support Object Software and its official releases.
+Developed by Object Software (Beijing) Co., Ltd., Metal Knight introduced a distinctive mech assembly system to classic Dune-style RTS gameplay back in 1998. This unofficial modification is for personal, non-commercial preservation only. Redistribution and commercial use are prohibited. Please support Object Software and its official releases.
 Play the 1998 real-time strategy game **Metal Knight: Dark Front** in **English or Simplified Chinese** on macOS and Windows. Lead one of three armies, build your own mechs from 49 interchangeable parts and zoom in to see them walk, roll or fly across the battlefield. Single-player only.
 
 > **By default, all friendly and enemy mechs move 50% slower than in the original game.** Ground and air units take twice as long to cover the same distance. **Damage per hit is unchanged** and uses the [original damage formula](docs/GUIDE.md#how-damage-works). Reload times, projectile speeds and mission timers also stay the same.
@@ -96,7 +96,7 @@ The player code uses the [MIT license](LICENSE), with [separate terms for third-
 
 [Back to English](#english)　 |　 [下载完整版](#下载完整版) · [安装与启动](#安装与启动) · [实机画面](#实机画面) · [中文手册](docs/GUIDE.zh-CN.md)
 
-《铁甲风暴》由目标软件（北京）有限公司（Object Software）开发，早在1998年便在《沙丘 II》式的即时战略（RTS）玩法中融入了独具特色的机甲组装系统。本项目为非官方修改版，仅供个人非营利性收藏，禁止二次传播及商业用途。请支持目标软件及正版游戏。
+《铁甲风暴》由目标软件（北京）有限公司（Object Software）开发，早在1998年便在《沙丘》式的即时战略（RTS）玩法中融入了独具特色的机甲组装系统。本项目为非官方修改版，仅供个人非营利性收藏，禁止二次传播及商业用途。请支持目标软件及正版游戏。
 在 **macOS 和 Windows** 上用**简体中文或英文**重玩 1998 年的即时战略游戏《铁甲风暴：黑色战线》。选择三大阵营之一，从 49 个部件中挑选底盘、机身和武器，再拉近视角，看自己组装的机甲走上战场。目前支持单机模式。
 
 > **敌我双方机甲的默认移动速度均比原版降低 50%。** 地面和飞行机甲移动相同距离所需的时间都是原来的两倍。**单次命中的伤害不变，仍按[原版伤害公式](docs/GUIDE.zh-CN.md#伤害系统)计算。** 装填时间、炮弹飞行速度和任务计时也保持原样。
